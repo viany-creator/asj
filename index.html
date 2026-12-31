@@ -1,8 +1,7 @@
-﻿<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-Learning SMK TKJ — asgetaravia</title>
   <style>
     :root {
@@ -1095,7 +1094,7 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand-box asgetaravia-branding">
-        <button type="button" class="admin-toggle-btn" id="adminToggleBtn">
+        <button type="button" class="admin-toggle-btn active unlocked" id="adminToggleBtn">
           <span>Mode Admin (Editor)</span>
           <span class="admin-dot" aria-hidden="true"></span>
         </button>
@@ -1104,25 +1103,19 @@
       <div class="sidebar-search no-print">
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">🔍</span>
-          <input
-            type="search"
-            id="topicSearch"
-            class="search-input"
-            placeholder="Cari elemen, materi, atau istilah..."
-            autocomplete="off"
-          />
+          <input type="search" id="topicSearch" class="search-input" placeholder="Cari elemen, materi, atau istilah..." autocomplete="off">
         </div>
         <div class="kelas-filter" id="kelasFilter" role="group" aria-label="Filter Kelas">
-          <button type="button" class="kelas-pill active" data-kelas="ALL">Semua</button>
+          <button type="button" class="kelas-pill" data-kelas="ALL">Semua</button>
           <button type="button" class="kelas-pill" data-kelas="XI">Kelas XI</button>
-          <button type="button" class="kelas-pill" data-kelas="XII">Kelas XII</button>
+          <button type="button" class="kelas-pill active" data-kelas="XII">Kelas XII</button>
         </div>
       </div>
 
       <div class="topic-list" id="topicList"></div>
 
       <div class="sidebar-footer asgetaravia-branding">
-        <strong id="adminSecretTrigger" style="cursor: pointer;">asgetaravia</strong> — Media Ajar Mandiri Offline.<br />
+        <strong id="adminSecretTrigger" style="cursor: pointer;">Asgetaravia</strong> — Media Ajar Mandiri Offline.<br>
         Progres tersimpan lokal di browser.
       </div>
     </aside>
@@ -1131,9 +1124,7 @@
       <header class="topbar no-print">
         <div class="topbar-left">
           <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰ Topik</button>
-          <div class="topbar-breadcrumb" id="topbarBreadcrumb">
-            <strong>SMK TKJ</strong> / Memuat topik...
-          </div>
+          <div class="topbar-breadcrumb" id="topbarBreadcrumb"><strong>TKJ-ASJ-05-XII</strong> / Administrasi Sistem Jaringan (ASJ)</div>
         </div>
         <div class="topbar-actions">
           <button type="button" class="btn btn-primary" id="printBtn">
@@ -1147,7 +1138,7 @@
           <div style="font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
             Lembar Modul &amp; Asesmen Praktikum — SMK Teknik Komputer dan Jaringan
           </div>
-          <div id="printTopicTitle" style="font-size: 16pt; font-weight: 800; margin-top: 2px;"></div>
+          <div id="printTopicTitle" style="font-size: 16pt; font-weight: 800; margin-top: 2px;">TKJ-ASJ-05-XII — Administrasi Sistem Jaringan (ASJ) (Kelas XII)</div>
         </div>
 
         <section class="topic-header-card" id="topicHeaderCard"></section>
@@ -1166,7 +1157,7 @@
             <button type="button" class="btn btn-danger-outline" id="resetTopicsBtn">↺ Reset Default</button>
             <button type="button" class="btn" style="background:#334155;color:#fff;" id="exitAdminBtn">Keluar Admin</button>
           </div>
-          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
         </div>
 
         <nav class="tab-bar no-print" id="tabBar" role="tablist">
@@ -1180,20 +1171,20 @@
         <section class="panel" id="tabContent"></section>
       </main>
       <footer class="app-footer asgetaravia-branding">
-  &copy; 2026 <strong>Asgetaravia-Astuhariani</strong> — E-Learning SMK TKJ Offline-Ready.
+  © 2026 <strong>Asgetaravia-Astuhariani</strong> — E-Learning SMK TKJ Offline-Ready.
   Dikembangkan untuk pembelajaran jaringan lokal &amp; praktikum laboratorium.
-  Lisensi CC BY-NC 4.0 &bull; Edukasi SMK TKJ
+  Lisensi CC BY-NC 4.0 • Edukasi SMK TKJ
 </footer>
     </div>
   </div>
 
-  <div class="toast" id="toast">Perintah berhasil disalin!</div>
+  <div class="toast" id="toast">Perubahan topik berhasil disimpan!</div>
 
   <div class="modal-backdrop no-print" id="pinModal">
     <div class="modal-card" style="max-width: 380px;">
       <h3>Akses Mode Admin</h3>
       <p>Masukkan PIN administrator untuk membuka fitur editor konten.</p>
-      <input type="password" id="pinInput" class="modal-input" placeholder="Masukkan PIN..." autocomplete="off" />
+      <input type="password" id="pinInput" class="modal-input" placeholder="Masukkan PIN..." autocomplete="off">
       <div id="pinError" style="font-size:12px;color:var(--danger);margin:-6px 0 10px 0;display:none;">
         PIN salah. Silakan coba lagi.
       </div>
@@ -1225,11 +1216,11 @@
           <div class="form-grid-2">
             <div class="form-field">
               <label for="f-id">ID Unik</label>
-              <input id="f-id" class="form-input" />
+              <input id="f-id" class="form-input">
             </div>
             <div class="form-field">
               <label for="f-kode">Kode</label>
-              <input id="f-kode" class="form-input" />
+              <input id="f-kode" class="form-input">
             </div>
             <div class="form-field">
               <label for="f-kelas">Kelas</label>
@@ -1240,23 +1231,23 @@
             </div>
             <div class="form-field">
               <label for="f-kategori">Kategori</label>
-              <input id="f-kategori" class="form-input" />
+              <input id="f-kategori" class="form-input">
             </div>
             <div class="form-field" style="grid-column:1/-1;">
               <label for="f-judul">Judul Topik</label>
-              <input id="f-judul" class="form-input" />
+              <input id="f-judul" class="form-input">
             </div>
             <div class="form-field">
               <label for="f-alokasiJP">Alokasi JP</label>
-              <input id="f-alokasiJP" class="form-input" />
+              <input id="f-alokasiJP" class="form-input">
             </div>
             <div class="form-field">
               <label for="f-fase">Fase</label>
-              <input id="f-fase" class="form-input" />
+              <input id="f-fase" class="form-input">
             </div>
             <div class="form-field" style="grid-column:1/-1;">
               <label for="f-prasyarat">Prasyarat</label>
-              <input id="f-prasyarat" class="form-input" />
+              <input id="f-prasyarat" class="form-input">
             </div>
             <div class="form-field" style="grid-column:1/-1;">
               <label for="f-ringkasan">Ringkasan</label>
@@ -1269,7 +1260,7 @@
           <h4>Elemen / CP-TP-ATP</h4>
           <div class="form-field">
             <label for="f-elemen-nama">Nama Elemen</label>
-            <input id="f-elemen-nama" class="form-input" />
+            <input id="f-elemen-nama" class="form-input">
           </div>
           <div class="form-field">
             <label for="f-cp">Capaian Pembelajaran (CP)</label>
@@ -1298,11 +1289,11 @@
           <h5 style="font-size:13px;margin:12px 0 8px;color:var(--text);">Tabel Referensi (opsional)</h5>
           <div class="form-field">
             <label for="f-tabel-judul">Judul Tabel</label>
-            <input id="f-tabel-judul" class="form-input" />
+            <input id="f-tabel-judul" class="form-input">
           </div>
           <div class="form-field">
             <label for="f-tabel-kolom">Kolom (pisahkan dengan koma)</label>
-            <input id="f-tabel-kolom" class="form-input" placeholder="Contoh: Prefix, Subnet Mask, Total IP, Host Valid" />
+            <input id="f-tabel-kolom" class="form-input" placeholder="Contoh: Prefix, Subnet Mask, Total IP, Host Valid">
           </div>
           <div class="form-field">
             <label for="f-tabel-baris">Baris Tabel (satu baris per baris, pisahkan sel dengan |)</label>
@@ -1329,7 +1320,7 @@
         </div>
       </div>
 
-      <div id="editorError"></div>
+      <div id="editorError" style="display: none;"></div>
 
       <div class="preview-pane" id="editorPreviewPane">
         <div class="preview-pane-title">
@@ -1340,7 +1331,7 @@
       </div>
 
       <div class="modal-actions editor-actions">
-        <button type="button" class="btn btn-danger-outline" id="deleteTopicBtn">🗑 Hapus Topik</button>
+        <button type="button" class="btn btn-danger-outline" id="deleteTopicBtn" style="display: inline-flex;">🗑 Hapus Topik</button>
         <div class="actions-right">
           <button type="button" class="btn" style="border-color:var(--border);" id="cancelEditorBtn">Batal</button>
           <button type="button" class="btn" style="border-color:var(--border);" id="previewEditorBtn">👁 Pratinjau</button>
@@ -1358,586 +1349,1350 @@
      * =========================================================================
      */
     const DEFAULT_TOPICS_DATA = [
-      {
-        id: "tkj-perencanaan-xi",
-        kode: "TKJ-01-XI",
-        kelas: "XI",
-        kategori: "Perencanaan Jaringan",
-        judul: "Pengalamatan IPv4 Dasar & Subnetting FLSM/CIDR",
-        ringkasan: "Dasar pengalamatan IPv4, konversi biner-desimal, kelas alamat, CIDR, serta perhitungan subnet tetap (FLSM) untuk kebutuhan LAN laboratorium.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XI",
-        prasyarat: "Bilangan biner dasar dan pengenalan perangkat LAN.",
-        elemen: {
-          nama: "Perencanaan dan Pengalamatan Jaringan",
-          cp: "Peserta didik mampu menghitung kebutuhan host dan menyusun skema pengalamatan IPv4 dasar menggunakan notasi CIDR/FLSM.",
-          tp: [
-            "Mengonversi alamat IPv4 dan subnet mask antara biner dan desimal.",
-            "Menghitung Network ID, Broadcast ID, dan rentang host valid dengan FLSM.",
-            "Menerapkan IP statis dan gateway dasar pada perangkat klien."
+  {
+    "id": "tkj-perencanaan-xi",
+    "kode": "TKJ-01-XI",
+    "kelas": "XI",
+    "kategori": "Perencanaan Jaringan",
+    "judul": "Pengalamatan IPv4 Dasar & Subnetting FLSM/CIDR",
+    "ringkasan": "Dasar pengalamatan IPv4, konversi biner-desimal, kelas alamat, CIDR, serta perhitungan subnet tetap (FLSM) untuk kebutuhan LAN laboratorium.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XI",
+    "prasyarat": "Bilangan biner dasar dan pengenalan perangkat LAN.",
+    "elemen": {
+      "nama": "Perencanaan dan Pengalamatan Jaringan",
+      "cp": "Peserta didik mampu menghitung kebutuhan host dan menyusun skema pengalamatan IPv4 dasar menggunakan notasi CIDR/FLSM.",
+      "tp": [
+        "Mengonversi alamat IPv4 dan subnet mask antara biner dan desimal.",
+        "Menghitung Network ID, Broadcast ID, dan rentang host valid dengan FLSM.",
+        "Menerapkan IP statis dan gateway dasar pada perangkat klien."
+      ],
+      "atp": [
+        "Sesi 1: Pengenalan IPv4, kelas IP, privat vs publik.",
+        "Sesi 2: Latihan perhitungan CIDR/FLSM untuk 2–4 ruang lab.",
+        "Sesi 3: Konfigurasi IP host dan uji ping satu subnet."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Struktur IPv4 & Prefix",
+          "isi": "IPv4 terdiri dari 32 bit yang dibagi menjadi porsi jaringan (network) dan porsi host sesuai prefix CIDR (misal /24)."
+        },
+        {
+          "judul": "2. FLSM (Fixed Length Subnet Mask)",
+          "isi": "FLSM membagi satu jaringan besar menjadi beberapa subnet berukuran sama."
+        },
+        {
+          "judul": "3. Alamat Privat RFC 1918",
+          "isi": "Gunakan rentang 10.0.0.0/8, 172.16.0.0/12, atau 192.168.0.0/16 untuk jaringan internal sekolah."
+        }
+      ],
+      "catatanTeknis": "Pastikan dua perangkat dalam satu LAN tidak menggunakan alamat IP yang sama agar tidak terjadi IP conflict.",
+      "tabelReferensi": {
+        "judul": "Referensi Cepat Prefix IPv4 Dasar",
+        "kolom": [
+          "Prefix",
+          "Subnet Mask",
+          "Total IP",
+          "Host Valid"
+        ],
+        "baris": [
+          [
+            "/24",
+            "255.255.255.0",
+            "256",
+            "254"
           ],
-          atp: [
-            "Sesi 1: Pengenalan IPv4, kelas IP, privat vs publik.",
-            "Sesi 2: Latihan perhitungan CIDR/FLSM untuk 2–4 ruang lab.",
-            "Sesi 3: Konfigurasi IP host dan uji ping satu subnet."
+          [
+            "/25",
+            "255.255.255.128",
+            "128",
+            "126"
+          ],
+          [
+            "/26",
+            "255.255.255.192",
+            "64",
+            "62"
+          ],
+          [
+            "/27",
+            "255.255.255.224",
+            "32",
+            "30"
           ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Struktur IPv4 & Prefix", isi: "IPv4 terdiri dari 32 bit yang dibagi menjadi porsi jaringan (network) dan porsi host sesuai prefix CIDR (misal /24)." },
-            { judul: "2. FLSM (Fixed Length Subnet Mask)", isi: "FLSM membagi satu jaringan besar menjadi beberapa subnet berukuran sama." },
-            { judul: "3. Alamat Privat RFC 1918", isi: "Gunakan rentang 10.0.0.0/8, 172.16.0.0/12, atau 192.168.0.0/16 untuk jaringan internal sekolah." }
-          ],
-          catatanTeknis: "Pastikan dua perangkat dalam satu LAN tidak menggunakan alamat IP yang sama agar tidak terjadi IP conflict.",
-          tabelReferensi: {
-            judul: "Referensi Cepat Prefix IPv4 Dasar",
-            kolom: ["Prefix", "Subnet Mask", "Total IP", "Host Valid"],
-            baris: [
-              ["/24", "255.255.255.0", "256", "254"],
-              ["/25", "255.255.255.128", "128", "126"],
-              ["/26", "255.255.255.192", "64", "62"],
-              ["/27", "255.255.255.224", "32", "30"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Hitung pembagian 192.168.10.0/24 menjadi 4 subnet sama besar (/26)", perintah: "ipcalc 192.168.10.0/26", indikator: "4 blok /26 teridentifikasi lengkap dengan host valid" },
-          { langkah: "Periksa alamat IP aktif pada komputer Linux", perintah: "ip -br addr", indikator: "Interface LAN menampilkan IP dan prefix sesuai rencana" },
-          { langkah: "Uji koneksi ke gateway lokal", perintah: "ping -c 4 192.168.10.1", indikator: "0% packet loss" }
-        ],
-        kuis: [
-          { tanya: "Jumlah host valid pada jaringan dengan prefix /26 adalah...", opsi: ["30", "62", "64", "126"], jawaban: 1, pembahasan: "Total alamat /26 adalah 64, dikurangi network dan broadcast menjadi 62 host valid." },
-          { tanya: "Manakah yang termasuk alamat IP privat RFC 1918?", opsi: ["8.8.8.8", "172.20.10.5", "200.10.5.1", "114.122.1.1"], jawaban: 1, pembahasan: "172.20.10.5 berada di dalam blok privat 172.16.0.0/12." }
-        ],
-        rubrik: [
-          { kriteria: "Perhitungan FLSM akurat tanpa overlap", bobot: "35%" },
-          { kriteria: "Tabel IP plan dasar lengkap", bobot: "30%" },
-          { kriteria: "Konfigurasi IP & uji ping berhasil", bobot: "35%" }
-        ]
-      },
-      {
-        id: "tkj-perencanaan-xii",
-        kode: "TKJ-01-XII",
-        kelas: "XII",
-        kategori: "Perencanaan Jaringan",
-        judul: "Perancangan IP Plan VLSM, IPv6 & Segmentasi Enterprise",
-        ringkasan: "Perancangan pengalamatan efisien menggunakan VLSM, pengenalan dual-stack IPv6, serta pemetaan VLAN dan dokumentasi topologi logis skala sekolah/enterprise.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XII",
-        prasyarat: "Subnetting FLSM/CIDR (Kelas XI) dan konsep dasar routing.",
-        elemen: {
-          nama: "Perencanaan dan Pengalamatan Jaringan",
-          cp: "Peserta didik mampu merancang skema pengalamatan efisien berbasis VLSM/IPv6 dan segmentasi VLAN untuk topologi multi-gedung.",
-          tp: [
-            "Mengalokasikan subnet IPv4 secara efisien menggunakan VLSM dari kebutuhan terbesar ke terkecil.",
-            "Menyusun rencana pengalamatan IPv6 dasar (prefix /64) untuk segmen LAN.",
-            "Memetakan VLAN ID, gateway, dan tabel ARP/routing dalam dokumen IP plan."
-          ],
-          atp: [
-            "Sesi 1: Analisis kebutuhan host multi-departemen dan VLSM.",
-            "Sesi 2: Pemetaan VLAN ID, subnet IPv6 /64, dan DHCP pool.",
-            "Sesi 3: Review desain dan verifikasi keterjangkauan antar-segmen."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. VLSM (Variable Length Subnet Mask)", isi: "Alokasikan blok IP dari segmen dengan kebutuhan host terbesar terlebih dahulu agar tidak terjadi pemborosan dan tumpang tindih." },
-            { judul: "2. Pengenalan IPv6 /64", isi: "IPv6 memiliki 128 bit; satu subnet LAN standar umumnya menggunakan prefix /64 untuk mendukung SLAAC." },
-            { judul: "3. Dokumentasi IP Plan Enterprise", isi: "Sertakan VLAN ID, gateway standar (.1/.254), rentang statis server, dan DHCP pool klien." }
-          ],
-          catatanTeknis: "Gunakan prefix /30 atau /31 khusus untuk tautan point-to-point antar router agar hemat alamat.",
-          tabelReferensi: {
-            judul: "Contoh Alokasi VLSM Multi-Segmen",
-            kolom: ["Segmen", "Kebutuhan Host", "Prefix", "Host Valid"],
-            baris: [
-              ["Lab TKJ", "60 host", "/26", "62"],
-              ["Ruang Guru", "25 host", "/27", "30"],
-              ["Server Lokal", "10 host", "/28", "14"],
-              ["Link Router", "2 host", "/30", "2"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Hitung subnet VLSM untuk 60, 25, 10, dan 2 host", perintah: "ipcalc 192.168.50.0/24", indikator: "Blok /26, /27, /28, /30 tidak tumpang tindih" },
-          { langkah: "Periksa tabel routing dan alamat IPv4/IPv6", perintah: "ip -br addr && ip route show", indikator: "Gateway dan rute default tampil benar" },
-          { langkah: "Uji ping dan verifikasi tetangga ARP", perintah: "ping -c 3 192.168.50.1 && ip neigh", indikator: "0% packet loss dan MAC gateway REACHABLE" }
-        ],
-        kuis: [
-          { tanya: "Prefix IPv4 yang paling hemat untuk koneksi point-to-point antar dua router adalah...", opsi: ["/24", "/28", "/30", "/32"], jawaban: 2, pembahasan: "Prefix /30 memiliki 2 alamat host valid untuk dua ujung router." },
-          { tanya: "Urutan yang benar saat menghitung alokasi VLSM adalah...", opsi: ["Acak", "Dari kebutuhan host terkecil", "Dari kebutuhan host terbesar", "Berdasarkan nama ruang"], jawaban: 2, pembahasan: "Memulai dari kebutuhan terbesar memastikan batas blok alamat tetap rapi dan bebas overlap." }
-        ],
-        rubrik: [
-          { kriteria: "Perhitungan VLSM akurat tanpa overlap", bobot: "35%" },
-          { kriteria: "Pemetaan VLAN & dokumentasi IPv6 rapi", bobot: "30%" },
-          { kriteria: "Verifikasi routing & ARP lengkap", bobot: "35%" }
-        ]
-      },
-      {
-        id: "tkj-kabel-nirkabel-xi",
-        kode: "TKJ-02-XI",
-        kelas: "XI",
-        kategori: "Infrastruktur Jaringan",
-        judul: "Pengkabelan UTP (T568B) & Instalasi Wi-Fi Dasar",
-        ringkasan: "Terminasi kabel UTP Cat5e/Cat6 standar T568B, pengujian kabel LAN, serta konfigurasi awal Access Point dan SSID kelas.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XI",
-        prasyarat: "Pengenalan alat kerja jaringan (crimping tool, LAN tester).",
-        elemen: {
-          nama: "Teknologi Jaringan Kabel dan Nirkabel",
-          cp: "Peserta didik mampu membuat kabel jaringan tembaga sesuai standar T568B serta mengonfigurasi Access Point dasar.",
-          tp: [
-            "Melakukan terminasi RJ-45 standar T568B dan mengujinya dengan LAN tester.",
-            "Membedakan kabel straight-through dan crossover beserta penggunaannya.",
-            "Mengonfigurasi SSID dan keamanan WPA2-PSK pada Access Point."
-          ],
-          atp: [
-            "Sesi 1: Pengenalan media tembaga UTP/STP dan standar warna T568B.",
-            "Sesi 2: Praktik crimping dan pengujian kontinuitas kabel.",
-            "Sesi 3: Instalasi AP sederhana dan uji koneksi klien."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Standar Pengkabelan T568B", isi: "Urutan pin T568B: Putih-Oranye, Oranye, Putih-Hijau, Biru, Putih-Biru, Hijau, Putih-Cokelat, Cokelat." },
-            { judul: "2. Batas Jarak Ethernet Tembaga", isi: "Ethernet standar pada kabel twisted pair mendukung jarak maksimal 100 meter per segmen tanpa repeater/switch." },
-            { judul: "3. Wi-Fi Dasar & WPA2-PSK", isi: "Gunakan enkripsi WPA2-AES dengan kata sandi kuat untuk menghindari akses ilegal pada hotspot ruang belajar." }
-          ],
-          catatanTeknis: "Pastikan jaket luar kabel UTP ikut terjepit di dalam konektor RJ-45 agar terminasi kuat dan tidak mudah putus.",
-          tabelReferensi: {
-            judul: "Perbandingan Kabel UTP Populer",
-            kolom: ["Kategori", "Bandwidth Maks", "Jarak Maks", "Kegunaan"],
-            baris: [
-              ["Cat5e", "1 Gbps", "100 m", "LAN kantor/sekolah standar"],
-              ["Cat6", "1–10 Gbps (pendek)", "100 m (1G)", "Drop kabel meja modern"],
-              ["Cat6A", "10 Gbps", "100 m", "Ruang server / densitas tinggi"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Cek status link fisik kartu jaringan kabel", perintah: "ip -br link", indikator: "Interface Ethernet berstatus UP (LOWER_UP)" },
-          { langkah: "Pindai SSID Wi-Fi yang tersedia di sekitar lab", perintah: "nmcli dev wifi list", indikator: "SSID target tampil dengan keamanan WPA2/WPA3" },
-          { langkah: "Uji ping stabil ke gateway Wi-Fi/LAN", perintah: "ping -c 10 192.168.10.1", indikator: "0% packet loss dan waktu respons stabil" }
-        ],
-        kuis: [
-          { tanya: "Jarak maksimal standar untuk segmen kabel Ethernet UTP Cat5e/Cat6 adalah...", opsi: ["50 m", "100 m", "500 m", "1000 m"], jawaban: 1, pembahasan: "Standar IEEE 802.3 menetapkan batas jarak 100 meter untuk kabel tembaga twisted pair." },
-          { tanya: "Warna kabel pada pin 1 dan 2 standar T568B adalah...", opsi: ["Putih-Hijau, Hijau", "Putih-Oranye, Oranye", "Putih-Biru, Biru", "Putih-Cokelat, Cokelat"], jawaban: 1, pembahasan: "Pin 1 dan 2 pada T568B adalah Putih-Oranye dan Oranye." }
-        ],
-        rubrik: [
-          { kriteria: "Crimping RJ-45 T568B rapi dan lulus LAN tester", bobot: "40%" },
-          { kriteria: "Konfigurasi SSID & WPA2-PSK benar", bobot: "30%" },
-          { kriteria: "Dokumentasi uji konektivitas lengkap", bobot: "30%" }
-        ]
-      },
-      {
-        id: "tkj-kabel-nirkabel-xii",
-        kode: "TKJ-02-XII",
-        kelas: "XII",
-        kategori: "Infrastruktur Jaringan",
-        judul: "Fiber Optik & Optimasi Wi-Fi Multi-AP (Site Survey)",
-        ringkasan: "Perancangan backbone serat optik, pengukuran redaman dasar, serta optimasi kanal non-overlapping 2.4/5 GHz dan keamanan WPA3/802.1X pada lingkungan padat.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XII",
-        prasyarat: "Pengkabelan UTP & Wi-Fi dasar (Kelas XI).",
-        elemen: {
-          nama: "Teknologi Jaringan Kabel dan Nirkabel",
-          cp: "Peserta didik mampu mengevaluasi media fiber optik dan mengoptimalkan jaringan nirkabel multi-AP bebas interferensi.",
-          tp: [
-            "Membedakan karakteristik fiber Single-Mode dan Multi-Mode untuk backbone antar-gedung.",
-            "Menentukan kanal non-overlapping 2.4 GHz (1, 6, 11) dan 5 GHz untuk meminimalkan interferensi.",
-            "Melakukan uji kualitas sinyal (RSSI/SNR) dan menyusun rekomendasi penempatan AP."
-          ],
-          atp: [
-            "Sesi 1: Fiber optik (SMF vs MMF, konektor LC/SC, attenuation).",
-            "Sesi 2: Perencanaan kanal Wi-Fi multi-AP dan lebar kanal 20/40/80 MHz.",
-            "Sesi 3: Site survey sederhana dan analisis interferensi."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Fiber Optik Single-Mode vs Multi-Mode", isi: "Single-Mode (SMF) cocok untuk jarak jauh antar-gedung karena dispersi rendah; Multi-Mode (MMF) hemat untuk backbone pendek di dalam gedung." },
-            { judul: "2. Kanal Non-Overlapping 2.4 GHz", isi: "Di area padat gunakan hanya kanal 1, 6, dan 11 dengan lebar 20 MHz untuk menekan co-channel interference." },
-            { judul: "3. Pita 5 GHz & Densitas Tinggi", isi: "Gunakan 5 GHz untuk ruang kelas atau lab padat karena memiliki lebih banyak kanal bersih dan throughput tinggi." },
-            { judul: "4. Fusion Splicing & Pengukuran OPM/OTDR", isi: "Penyambungan serat optik membutuhkan cleaving presisi (< 0.5°), protection sleeve, dan target estimasi loss ≤ 0.05 dB. OPM mengukur daya terima (dBm), sedangkan OTDR memetakan jarak sambungan, konektor, atau titik putus." }
-          ],
-          catatanTeknis: "Hindari lebar kanal 40 MHz pada pita 2,4 GHz di lingkungan sekolah yang memiliki banyak Access Point. Pada praktikum fiber optik, wajib buang potongan kaca ke disposal bin dan jangan menatap langsung ujung laser aktif.",
-          tabelReferensi: {
-            judul: "Perbandingan Media Backbone, FTTH & Pita Wi-Fi",
-            kolom: ["Media / Pita", "Keunggulan", "Batasan / Standar", "Kasus Pakai"],
-            baris: [
-              ["Fiber SMF", "Jarak km & kebal EMI", "Splice ≤ 0.05 dB, Konektor ≤ 0.30 dB", "Antar-gedung / FTTH"],
-              ["Wi-Fi 2.4 GHz", "Jangkauan lebih jauh", "Kanal padat (1/6/11)", "Area luar / IoT"],
-              ["Wi-Fi 5 GHz", "Cepat & sedikit gangguan", "Tembus dinding lebih lemah", "Lab & kelas padat"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Analisis kanal dan kekuatan sinyal AP di sekitar", perintah: "nmcli -f SSID,BSSID,CHAN,SIGNAL,SECURITY dev wifi list", indikator: "Terlihat pemetaan kanal dan overlap AP sekitar" },
-          { langkah: "Cek detail tautan nirkabel aktif", perintah: "iw dev && iwconfig 2>/dev/null || true", indikator: "Bit rate dan frekuensi aktif terbaca" },
-          { langkah: "Uji stabilitas latensi dan jitter saat bergerak", perintah: "ping -i 0.2 -c 25 192.168.50.1", indikator: "Jitter rendah tanpa lonjakan packet loss" }
-        ],
-        kuis: [
-          { tanya: "Kombinasi kanal non-overlapping standar pada Wi-Fi 2,4 GHz (20 MHz) adalah...", opsi: ["1, 2, 3", "1, 6, 11", "3, 7, 12", "5, 9, 13"], jawaban: 1, pembahasan: "Kanal 1, 6, dan 11 tidak saling tumpang tindih secara spektrum." },
-          { tanya: "Media yang paling tepat untuk backbone antar-gedung dengan gangguan EMI tinggi adalah...", opsi: ["Cat5e UTP", "Fiber optik", "Koaksial", "Bluetooth"], jawaban: 1, pembahasan: "Fiber optik menghantarkan cahaya sehingga kebal interferensi elektromagnetik." }
-        ],
-        rubrik: [
-          { kriteria: "Pemilihan jenis fiber & konektor tepat", bobot: "25%" },
-          { kriteria: "Perencanaan kanal multi-AP bebas konflik", bobot: "30%" },
-          { kriteria: "Laporan site survey & analisis sinyal akurat", bobot: "45%" }
-        ]
-      },
-      {
-        id: "tkj-perangkat-xi",
-        kode: "TKJ-04-XI",
-        kelas: "XI",
-        kategori: "Administrasi Infrastruktur Jaringan",
-        judul: "Konfigurasi Dasar Router & Switch (DHCP, NAT & Gateway)",
-        ringkasan: "Pemasangan fisik perangkat, konfigurasi IP interface LAN/WAN, DHCP Server, NAT masquerade, dan backup dasar pada router/switch lab.",
-        alokasiJP: "16 JP (4 x Pertemuan)",
-        fase: "Fase F — Kelas XI",
-        prasyarat: "Pengalamatan IPv4 dasar dan kabel LAN.",
-        elemen: {
-          nama: "Pemasangan dan Konfigurasi Perangkat Jaringan",
-          cp: "Peserta didik mampu memasang dan mengonfigurasi layanan dasar router (IP, DHCP, NAT) serta melakukan backup konfigurasi.",
-          tp: [
-            "Mengatur identitas perangkat, kredensial admin, dan IP interface LAN/WAN.",
-            "Mengonfigurasi DHCP Server untuk distribusi IP otomatis kepada klien lab.",
-            "Menerapkan NAT masquerade agar klien LAN dapat mengakses jaringan luar."
-          ],
-          atp: [
-            "Sesi 1: Mounting perangkat, pelabelan kabel, dan akses manajemen.",
-            "Sesi 2: Konfigurasi IP LAN/WAN dan default route.",
-            "Sesi 3: Setup DHCP pool dan DNS forwarder.",
-            "Sesi 4: NAT masquerade, uji koneksi, dan ekspor konfigurasi."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Interface LAN vs WAN", isi: "WAN terhubung ke sumber internet/upstream, sedangkan LAN melayani segmen lokal klien sekolah." },
-            { judul: "2. DHCP Server", isi: "DHCP otomatis membagikan IP, subnet mask, gateway, dan DNS kepada klien agar admin tidak perlu setting satu per satu." },
-            { judul: "3. NAT Masquerade", isi: "NAT menerjemahkan alamat IP privat klien menjadi IP publik/upstream router saat keluar ke jaringan luar." }
-          ],
-          catatanTeknis: "Ganti password default perangkat jaringan sesegera mungkin sebelum dihubungkan ke jaringan bersama.",
-          tabelReferensi: {
-            judul: "Checklist Konfigurasi Dasar Router",
-            kolom: ["Item", "Fungsi", "Contoh Perintah MikroTik"],
-            baris: [
-              ["IP Address", "Menetapkan IP LAN/WAN", "/ip address print"],
-              ["DHCP Lease", "Cek klien penerima IP", "/ip dhcp-server lease print"],
-              ["NAT", "Berbagi akses WAN", "/ip firewall nat print"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Periksa status interface dan alamat IP router", perintah: "/interface print && /ip address print", indikator: "LAN dan WAN aktif dengan IP sesuai topologi" },
-          { langkah: "Verifikasi pembagian IP pada klien DHCP", perintah: "/ip dhcp-server lease print", indikator: "Status klien 'bound' dengan IP dari pool" },
-          { langkah: "Simpan cadangan konfigurasi dasar", perintah: "/export file=backup-xi", indikator: "File backup-xi.rsc terbentuk di Files" }
-        ],
-        kuis: [
-          { tanya: "Fungsi utama NAT masquerade pada router sekolah adalah...", opsi: ["Membagi kabel UTP", "Menerjemahkan IP privat LAN ke IP WAN", "Menghapus cache DNS", "Mengunci MAC address"], jawaban: 1, pembahasan: "Masquerade memungkinkan banyak host IP privat mengakses jaringan luar melalui satu IP WAN router." },
-          { tanya: "Layanan yang otomatis membagikan IP, gateway, dan DNS ke klien disebut...", opsi: ["SSH", "DHCP", "FTP", "SNMP"], jawaban: 1, pembahasan: "DHCP (Dynamic Host Configuration Protocol) mengelola alokasi IP dinamis." }
-        ],
-        rubrik: [
-          { kriteria: "Instalasi fisik & pelabelan kabel rapi", bobot: "20%" },
-          { kriteria: "IP, DHCP, dan NAT berfungsi normal", bobot: "50%" },
-          { kriteria: "Backup konfigurasi berhasil disimpan", bobot: "30%" }
-        ]
-      },
-      {
-        id: "tkj-perangkat-xii",
-        kode: "TKJ-04-XII",
-        kelas: "XII",
-        kategori: "Administrasi Infrastruktur Jaringan",
-        judul: "VLAN Trunking, Inter-VLAN Routing & Backup/Failover",
-        ringkasan: "Implementasi port access/trunk IEEE 802.1Q, routing antar-VLAN, routing statis/dinamis dasar, NTP logging, serta strategi backup dan rollback konfigurasi.",
-        alokasiJP: "16 JP (4 x Pertemuan)",
-        fase: "Fase F — Kelas XII",
-        prasyarat: "Konfigurasi dasar router/switch (Kelas XI) dan VLSM.",
-        elemen: {
-          nama: "Pemasangan dan Konfigurasi Perangkat Jaringan",
-          cp: "Peserta didik mampu mengonfigurasi VLAN trunking, inter-VLAN routing, serta manajemen backup/pemulihan perangkat jaringan.",
-          tp: [
-            "Mengonfigurasi port access dan trunk (802.1Q) antar switch/router.",
-            "Menerapkan inter-VLAN routing (router-on-a-stick) dan tabel routing.",
-            "Melakukan ekspor versi konfigurasi, sinkronisasi NTP, dan uji pemulihan."
-          ],
-          atp: [
-            "Sesi 1: Desain VLAN ID dan pemetaan port switch.",
-            "Sesi 2: Konfigurasi trunking 802.1Q dan sub-interface router.",
-            "Sesi 3: Routing statis/antar-segmen dan NTP/logging.",
-            "Sesi 4: Backup/rollback dan dokumentasi topologi akhir."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Access vs Trunk (802.1Q)", isi: "Port access hanya membawa satu VLAN menuju host akhir, sedangkan port trunk membawa banyak VLAN ber-tag antar perangkat jaringan." },
-            { judul: "2. Inter-VLAN Routing", isi: "Router atau switch Layer 3 diperlukan agar perangkat dari VLAN berbeda dapat saling berkomunikasi secara terkontrol." },
-            { judul: "3. Backup & Rollback", isi: "Lakukan ekspor teks konfigurasi sebelum setiap perubahan besar agar mudah kembali ke kondisi normal jika terjadi salah konfigurasi." }
-          ],
-          catatanTeknis: "Pastikan ID VLAN dan konfigurasi tagging di kedua ujung kabel trunk selalu identik.",
-          tabelReferensi: {
-            judul: "Checklist Verifikasi Lanjutan",
-            kolom: ["Komponen", "Indikator Normal", "Contoh Perintah"],
-            baris: [
-              ["Routing Table", "Rute aktif tanpa loop", "/ip route print"],
-              ["VLAN", "Tagging konsisten", "/interface vlan print"],
-              ["Arsip", "Ekspor konfigurasi siap", "/export show-sensitive file=lab-tkj12"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Cek daftar VLAN dan interface aktif pada router", perintah: "/interface vlan print && /ip address print", indikator: "Semua VLAN ID aktif dengan gateway masing-masing" },
-          { langkah: "Uji tabel routing dan keterjangkauan gateway", perintah: "/ip route print && /ping 192.168.50.1 count=4", indikator: "Gateway aktif, 0% packet loss" },
-          { langkah: "Ekspor konfigurasi penuh sebelum menutup sesi", perintah: "/export show-sensitive file=lab-tkj12", indikator: "File konfigurasi cadangan tersimpan aman" }
-        ],
-        kuis: [
-          { tanya: "Fungsi utama port trunk pada switch terkelola adalah...", opsi: ["Membatasi satu MAC address", "Meneruskan banyak VLAN dalam satu tautan", "Menggantikan NAT", "Menonaktifkan DHCP"], jawaban: 1, pembahasan: "Trunking menggunakan tagging 802.1Q untuk membawa trafik multi-VLAN melalui satu link." },
-          { tanya: "Langkah paling aman sebelum mengubah aturan routing besar adalah...", opsi: ["Menghapus log", "Membuat backup konfigurasi", "Mematikan port fisik", "Mengganti kabel daya"], jawaban: 1, pembahasan: "Backup memudahkan rollback cepat apabila perubahan memutus akses." }
-        ],
-        rubrik: [
-          { kriteria: "VLAN & trunking 802.1Q berfungsi benar", bobot: "35%" },
-          { kriteria: "Inter-VLAN routing & tabel rute valid", bobot: "35%" },
-          { kriteria: "Backup & dokumentasi perubahan lengkap", bobot: "30%" }
-        ]
-      },
-      {
-        id: "tkj-keamanan-xi",
-        kode: "TKJ-03-XI",
-        kelas: "XI",
-        kategori: "Keamanan Jaringan",
-        judul: "Dasar Keamanan Jaringan, Ancaman & Kontrol Akses",
-        ringkasan: "Prinsip CIA Triad, pengenalan ancaman umum (phishing, malware, brute-force), manajemen kata sandi kuat, dan konsep dasar firewall/ACL.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XI",
-        prasyarat: "Dasar pengalamatan IP dan penggunaan perangkat jaringan.",
-        elemen: {
-          nama: "Keamanan Jaringan",
-          cp: "Peserta didik mampu memahami prinsip keamanan informasi, mengidentifikasi ancaman dasar jaringan, dan menerapkan kontrol akses awal.",
-          tp: [
-            "Menjelaskan konsep Confidentiality, Integrity, dan Availability (CIA Triad).",
-            "Mengidentifikasi ancaman dasar seperti sniffing, phishing, dan brute-force.",
-            "Menerapkan kebijakan password kuat dan pengecekan port aktif dasar."
-          ],
-          atp: [
-            "Sesi 1: Pengantar CIA Triad dan etika keamanan siber.",
-            "Sesi 2: Klasifikasi ancaman dan risiko konfigurasi default.",
-            "Sesi 3: Audit dasar layanan aktif pada host lab."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. CIA Triad", isi: "Keamanan jaringan menjaga kerahasiaan data (Confidentiality), keutuhan data (Integrity), dan ketersediaan layanan (Availability)." },
-            { judul: "2. Risiko Kredensial Default", isi: "Kata sandi bawaan pabrik memudahkan serangan brute-force maupun akses tanpa izin di jaringan lokal." },
-            { judul: "3. Least Privilege", isi: "Berikan hak akses dan buka port layanan seperlunya sesuai kebutuhan tugas pengguna." }
-          ],
-          catatanTeknis: "Lakukan seluruh pengujian keamanan hanya di lingkungan laboratorium terisolasi dengan izin guru.",
-          tabelReferensi: {
-            judul: "Ancaman Dasar & Mitigasi Awal",
-            kolom: ["Ancaman", "Dampak", "Mitigasi Dasar"],
-            baris: [
-              ["Brute-Force", "Akun admin diambil alih", "Password kuat & batasi percobaan"],
-              ["Port Terbuka", "Permukaan serangan luas", "Tutup layanan tak terpakai"],
-              ["Phishing", "Pencurian kredensial", "Verifikasi sumber & edukasi pengguna"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Cek daftar port/soket TCP dan UDP yang terbuka di Linux", perintah: "ss -tulpn", indikator: "Teridentifikasi layanan mana saja yang sedang listening" },
-          { langkah: "Periksa status firewall host saat ini", perintah: "sudo ufw status", indikator: "Status firewall diketahui (active/inactive)" },
-          { langkah: "Catat pengguna yang sedang login di sistem", perintah: "who && last -n 5", indikator: "Riwayat login tampil rapi" }
-        ],
-        kuis: [
-          { tanya: "Huruf 'A' dalam CIA Triad mewakili...", opsi: ["Authentication", "Availability", "Authorization", "Auditing"], jawaban: 1, pembahasan: "CIA Triad terdiri dari Confidentiality, Integrity, dan Availability (ketersediaan layanan)." },
-          { tanya: "Prinsip memberikan akses minimum yang dibutuhkan saja disebut...", opsi: ["Default Allow", "Least Privilege", "Open Relay", "Port Mirroring"], jawaban: 1, pembahasan: "Least privilege menekan risiko penyalahgunaan atau kesalahan konfigurasi." }
-        ],
-        rubrik: [
-          { kriteria: "Pemahaman CIA Triad & etika uji lab tepat", bobot: "30%" },
-          { kriteria: "Identifikasi port/layanan aktif akurat", bobot: "40%" },
-          { kriteria: "Rekomendasi mitigasi dasar logis", bobot: "30%" }
-        ]
-      },
-      {
-        id: "tkj-keamanan-xii",
-        kode: "TKJ-03-XII",
-        kelas: "XII",
-        kategori: "Keamanan Jaringan",
-        judul: "Hardening Firewall Stateful, Segmentasi & Analisis Log",
-        ringkasan: "Penerapan defense in depth, aturan firewall stateful/ACL default deny, pengamanan akses admin, serta sinkronisasi NTP dan analisis log autentikasi.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XII",
-        prasyarat: "Dasar keamanan jaringan (Kelas XI) dan konfigurasi Linux/router.",
-        elemen: {
-          nama: "Keamanan Jaringan",
-          cp: "Peserta didik mampu merancang dan menerapkan kebijakan firewall stateful, segmentasi, dan audit log untuk memitigasi ancaman jaringan.",
-          tp: [
-            "Menerapkan kebijakan default deny dan urutan rule stateful firewall yang benar.",
-            "Mengamankan jalur administrasi (SSH allowlist IP, key auth) dan menyegmentasi trafik.",
-            "Menganalisis log autentikasi serta menguji ulang port terbuka dari sisi klien."
-          ],
-          atp: [
-            "Sesi 1: Pemetaan permukaan serangan dan defense in depth.",
-            "Sesi 2: Penyusunan rule firewall ingress/egress dan isolasi VLAN.",
-            "Sesi 3: Analisis log SSH/firewall dan verifikasi hardening ulang."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Defense in Depth", isi: "Gabungkan beberapa lapis pertahanan: segmentasi VLAN, firewall perimeter/host, autentikasi kuat, dan pembaruan keamanan." },
-            { judul: "2. Urutan Rule Firewall", isi: "Evaluasi berjalan dari atas ke bawah: izinkan akses admin/established yang sah terlebih dahulu, lalu tutup sisanya dengan default deny/drop." },
-            { judul: "3. Korelasi Log & NTP", isi: "Sinkronisasi waktu (NTP) penting agar stempel waktu log lintas perangkat selaras saat investigasi insiden." },
-            { judul: "4. Pengenalan IDS/IPS, VPN & Audit Nmap", isi: "IDS/IPS mendeteksi dan mencegah trafik mencurigakan, VPN mengenkripsi jalur komunikasi jarak jauh, dan Nmap (hanya di lab terisolasi) dipakai memetakan port terbuka untuk evaluasi hardening." }
-          ],
-          catatanTeknis: "Pastikan aturan allow IP admin/SSH berada di atas aturan drop-all agar tidak mengunci akses sendiri. Pemindaian Nmap hanya boleh dilakukan di jaringan lab berizin.",
-          tabelReferensi: {
-            judul: "Kontrol Keamanan Lanjutan Lab",
-            kolom: ["Lapisan", "Kontrol Mitigasi", "Bukti Verifikasi"],
-            baris: [
-              ["Firewall", "Default deny + allow spesifik", "ufw status verbose"],
-              ["Akses Admin", "Key auth, VPN & allowlist subnet", "journalctl -u ssh"],
-              ["Audit", "Scan ulang port terbuka (Nmap/nc)", "nmap -sV atau nc -zv dari klien"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Audit kebijakan firewall dan soket yang mendengarkan", perintah: "sudo ufw status verbose && ss -tulpn", indikator: "Hanya port layanan yang diizinkan yang terbuka" },
-          { langkah: "Tinjau log autentikasi SSH terbaru", perintah: "sudo journalctl -u ssh -n 30 --no-pager", indikator: "Anomali percobaan login dapat diidentifikasi" },
-          { langkah: "Uji akses port dari host klien sesuai kebijakan", perintah: "nc -zv -w 3 192.168.50.10 22 80 443", indikator: "Port terizinkan terbuka, port terblokir tertutup" }
-        ],
-        kuis: [
-          { tanya: "Kebijakan dasar firewall yang paling sesuai prinsip least privilege adalah...", opsi: ["Allow all incoming", "Default deny lalu izinkan spesifik", "Menonaktifkan firewall", "Membuka semua port UDP"], jawaban: 1, pembahasan: "Default deny meminimalkan eksposur layanan yang tidak perlu." },
-          { tanya: "Mengapa NTP penting dalam keamanan jaringan?", opsi: ["Mempercepat kabel", "Menyamakan stempel waktu log lintas perangkat", "Menggantikan TLS", "Menghapus subnet mask"], jawaban: 1, pembahasan: "Stempel waktu yang sinkron memudahkan korelasi kejadian saat analisis insiden." }
-        ],
-        rubrik: [
-          { kriteria: "Kepatuhan etika & isolasi lab", bobot: "20%" },
-          { kriteria: "Rule firewall & segmentasi sesuai kebijakan", bobot: "40%" },
-          { kriteria: "Analisis log & verifikasi ulang akurat", bobot: "40%" }
-        ]
-      },
-      {
-        id: "tkj-asj-xi",
-        kode: "TKJ-ASJ-05-XI",
-        kelas: "XI",
-        kategori: "Administrasi Sistem Jaringan",
-        judul: "Dasar Linux Server, CLI, User & Manajemen Paket",
-        ringkasan: "Penguasaan dasar CLI Linux server, struktur direktori, manajemen user & permission, kontrol layanan systemd, serta manajemen paket APT untuk praktik laboratorium TKJ.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XI",
-        prasyarat: "Pengenalan sistem operasi dan akses terminal dasar.",
-        elemen: {
-          nama: "Administrasi Sistem Jaringan (ASJ)",
-          cp: "Peserta didik mampu mengoperasikan CLI Linux server, mengelola pengguna dan hak akses file, mengontrol layanan systemd, serta memperbarui paket sistem dengan aman.",
-          tp: [
-            "Menavigasi struktur direktori Linux dan memeriksa status sumber daya server.",
-            "Mengelola akun pengguna, grup, serta hak akses file/direktori (rwx/oktal).",
-            "Mengontrol layanan systemd dan memperbarui indeks serta paket menggunakan APT."
-          ],
-          atp: [
-            "Sesi 1: Struktur direktori, navigasi CLI, dan inspeksi sistem.",
-            "Sesi 2: Manajemen user, grup, dan permission file/folder.",
-            "Sesi 3: Manajemen paket APT dan verifikasi status layanan dasar."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Struktur Direktori Linux", isi: "Konfigurasi disimpan di /etc, data layanan web di /var/www, dan catatan log sistem di /var/log." },
-            { judul: "2. Hak Akses (Permission)", isi: "Setiap file memiliki izin read (r=4), write (w=2), execute (x=1) untuk owner, group, dan others." },
-            { judul: "3. Kontrol Layanan (systemd)", isi: "Gunakan systemctl untuk menjalankan (start), menghentikan (stop), memuat ulang (restart), dan memeriksa status layanan." }
-          ],
-          catatanTeknis: "Hindari bekerja sehari-hari langsung sebagai root; gunakan akun biasa dengan hak sudo bila diperlukan.",
-          tabelReferensi: {
-            judul: "Perintah Dasar Linux Server",
-            kolom: ["Kebutuhan", "Perintah", "Keterangan"],
-            baris: [
-              ["Cek direktori", "pwd && ls -la", "Tampilkan lokasi & file tersembunyi"],
-              ["Update paket", "sudo apt update", "Sinkronisasi indeks repositori"],
-              ["Cek layanan", "sudo systemctl status ssh", "Melihat status daemon aktif"],
-              ["Manajemen file", "mkdir -p praktik-tkj && cp /etc/hostname praktik-tkj/host.txt", "Buat direktori & salin file konfigurasi"],
-              ["Manajemen user", "sudo useradd -m praktikan && sudo usermod -aG sudo praktikan", "Tambah user baru & hak sudo"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: "Periksa versi OS, ruang disk, dan memori server", perintah: "lsb_release -a 2>/dev/null || cat /etc/os-release && df -h && free -h", indikator: "Informasi sistem tampil lengkap tanpa error" },
-          { langkah: "Buat folder kerja dan atur permission dasar", perintah: "mkdir -p ~/praktik-tkj && chmod 750 ~/praktik-tkj && ls -ld ~/praktik-tkj", indikator: "Permission direktori bernilai drwxr-x---" },
-          { langkah: "Perbarui indeks repositori APT", perintah: "sudo apt update", indikator: "Daftar paket terperbarui dengan rapi" }
-        ],
-        kuis: [
-          { tanya: "Direktori utama penyimpanan file konfigurasi sistem di Linux adalah...", opsi: ["/var", "/etc", "/home", "/tmp"], jawaban: 1, pembahasan: "File konfigurasi layanan Linux tersimpan di dalam /etc." },
-          { tanya: "Nilai oktal permission untuk rwxr-xr-x adalah...", opsi: ["644", "700", "755", "777"], jawaban: 2, pembahasan: "rwx=7, r-x=5, r-x=5 sehingga nilainya 755." }
-        ],
-        rubrik: [
-          { kriteria: "Navigasi CLI & inspeksi sistem benar", bobot: "35%" },
-          { kriteria: "Pengelolaan user & permission tepat", bobot: "35%" },
-          { kriteria: "Manajemen paket APT tanpa error", bobot: "30%" }
-        ]
-      },
-      {
-        id: "asj-linux-server-xii",
-        kode: "TKJ-ASJ-05-XII",
-        kelas: "XII",
-        kategori: "Administrasi Sistem Jaringan",
-        judul: "Konfigurasi SSH, Firewall UFW, dan Nginx di Linux",
-        ringkasan: "Penguasaan layanan remote server aman menggunakan SSH, pembatasan lalu lintas dengan UFW, serta deployment web server Nginx pada Ubuntu/Debian Server.",
-        alokasiJP: "12 JP (3 x Pertemuan)",
-        fase: "Fase F — Kelas XII",
-        prasyarat: "Dasar CLI Linux (Kelas XI), pengalamatan IPv4, dan akses terminal VM.",
-        elemen: {
-          nama: "Administrasi Sistem Jaringan (ASJ)",
-          cp: "Peserta didik mampu menginstalasi, mengonfigurasi, dan menguji layanan jaringan berbasis Linux server (remote access, firewall host-based, dan web server) sesuai standar keamanan dasar.",
-          tp: [
-            "Mengamankan akses remote SSH menggunakan pembatasan root login dan verifikasi sintaks.",
-            "Mengonfigurasi kebijakan firewall UFW (default deny incoming) dengan membuka port layanan yang diperlukan saja.",
-            "Menginstal dan memverifikasi web server Nginx dengan halaman virtual host sederhana."
-          ],
-          atp: [
-            "Sesi 1: Pembaruan repositori, verifikasi IP statis, dan konfigurasi layanan OpenSSH.",
-            "Sesi 2: Perencanaan aturan port layanan dan penerapan firewall UFW.",
-            "Sesi 3: Instalasi Nginx, kustomisasi halaman index, dan pengujian konektivitas dari klien."
-          ]
-        },
-        materi: {
-          konsep: [
-            { judul: "1. Secure Shell (SSH)", isi: "SSH mengenkripsi administrasi jarak jauh (TCP 22). Nonaktifkan login root langsung (PermitRootLogin no) agar server lebih tahan terhadap brute-force." },
-            { judul: "2. Firewall Host-Based (UFW)", isi: "Prinsip utama UFW adalah Default Deny Incoming: semua koneksi masuk ditolak kecuali port yang secara eksplisit diizinkan." },
-            { judul: "3. Web Server Nginx", isi: "Nginx bekerja event-driven dan efisien melayani HTTP/HTTPS. Situs disimpan di /etc/nginx/sites-available/ dan diaktifkan via symlink ke /etc/nginx/sites-enabled/." },
-            { judul: "4. Layanan Server Lanjutan (DNS, File & Database)", isi: "Cakupan ASJ Fase F mencakup DNS Server (Bind9, TCP/UDP 53), File Server (Samba/FTP), serta Database Server (MariaDB/MySQL) untuk mendukung aplikasi web lokal sekolah." },
-            { judul: "5. Virtualisasi & Monitoring Server", isi: "Gunakan platform virtualisasi/container (Proxmox/VirtualBox/Docker) untuk isolasi layanan serta alat monitoring (Cacti/Zabbix/SNMP) untuk memantau CPU, RAM, dan trafik jaringan." }
-          ],
-          catatanTeknis: "Selalu izinkan port SSH di UFW terlebih dahulu SEBELUM menjalankan 'sudo ufw enable' agar sesi remote tidak terputus.",
-          tabelReferensi: {
-            judul: "Tabel Port & File Konfigurasi Utama",
-            kolom: ["Layanan", "Protokol / Port Default", "File Konfigurasi Utama", "Perintah Cek Status"],
-            baris: [
-              ["OpenSSH Server", "TCP / 22", "/etc/ssh/sshd_config", "sudo systemctl status ssh"],
-              ["UFW Firewall", "Host-based (Netfilter)", "/etc/ufw/user.rules", "sudo ufw status numbered"],
-              ["Nginx Web Server", "TCP / 80 (HTTP), 443 (HTTPS)", "/etc/nginx/sites-available/", "sudo nginx -t"],
-              ["DNS (Bind9)", "TCP & UDP / 53", "/etc/bind/named.conf.local", "sudo systemctl status bind9"],
-              ["Samba / File Server", "TCP / 445", "/etc/samba/smb.conf", "sudo systemctl status smbd"],
-              ["MariaDB / MySQL", "TCP / 3306", "/etc/mysql/mariadb.conf.d/", "sudo systemctl status mariadb"]
-            ]
-          }
-        },
-        jobsheet: [
-          { langkah: 1, judul: "Update Paket & Instal OpenSSH, UFW, dan Nginx", deskripsi: "Pastikan server terhubung ke repositori lokal/internet lalu pasang ketiga paket inti.", perintah: "sudo apt update && sudo apt install -y openssh-server ufw nginx", verifikasi: "Indikator berhasil: Tidak ada pesan error saat instalasi selesai." },
-          { langkah: 2, judul: "Hardening Dasar Layanan SSH", deskripsi: "Matikan login langsung sebagai root dan terapkan ulang layanan SSH.", perintah: "sudo sed -i 's/^#*PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sshd -t && sudo systemctl restart ssh", verifikasi: "Indikator berhasil: 'sshd -t' tanpa error dan layanan active (running)." },
-          { langkah: 3, judul: "Aktifkan Kebijakan Firewall UFW", deskripsi: "Terapkan default deny incoming, lalu izinkan layanan OpenSSH dan Nginx HTTP.", perintah: "sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow OpenSSH\nsudo ufw allow 'Nginx HTTP'\nsudo ufw --force enable\nsudo ufw status verbose", verifikasi: "Indikator berhasil: Status UFW 'active' dengan ALLOW pada OpenSSH dan Nginx HTTP." },
-          { langkah: 4, judul: "Uji Web Server Nginx", deskripsi: "Buat halaman uji singkat dan pastikan Nginx merespons kode status HTTP 200.", perintah: "echo \"<h1>Server Praktikum TKJ Siap</h1>\" | sudo tee /var/www/html/index.html\ncurl -I http://localhost", verifikasi: "Indikator berhasil: Output menampilkan 'HTTP/1.1 200 OK'." }
-        ],
-        kuis: [
-          { pertanyaan: "Mengapa 'sudo ufw allow OpenSSH' wajib dijalankan sebelum mengaktifkan UFW?", opsi: ["Agar Nginx membaca config SSH", "Agar koneksi remote SSH tidak terblokir", "Agar IP menjadi statis", "Menonaktifkan TCP"], jawaban: 1, pembahasan: "Tanpa aturan allow SSH, kebijakan default deny langsung memutus akses remote." },
-          { pertanyaan: "Perintah menguji sintaks konfigurasi Nginx sebelum restart adalah...", opsi: ["sudo nginx -t", "sudo sshd -t", "sudo ufw test", "sudo systemctl reload ufw"], jawaban: 0, pembahasan: "Flag '-t' menguji validitas konfigurasi Nginx." },
-          { pertanyaan: "Direktori virtual host aktif Nginx pada Ubuntu/Debian adalah...", opsi: ["/etc/ssh/sshd_config", "/var/log/nginx/", "/etc/nginx/sites-enabled/", "/home/nginx/public/"], jawaban: 2, pembahasan: "File dari sites-available diaktifkan melalui symlink ke sites-enabled." }
-        ],
-        rubrik: [
-          { kriteria: "Instalasi OpenSSH, UFW, dan Nginx berhasil", bobot: "20%" },
-          { kriteria: "Hardening SSH PermitRootLogin no aktif", bobot: "25%" },
-          { kriteria: "UFW aktif dengan kebijakan default deny + allow SSH/HTTP", bobot: "30%" },
-          { kriteria: "Web uji Nginx merespons HTTP 200 OK", bobot: "25%" }
         ]
       }
-    ];
+    },
+    "jobsheet": [
+      {
+        "langkah": "Hitung pembagian 192.168.10.0/24 menjadi 4 subnet sama besar (/26)",
+        "perintah": "ipcalc 192.168.10.0/26",
+        "indikator": "4 blok /26 teridentifikasi lengkap dengan host valid"
+      },
+      {
+        "langkah": "Periksa alamat IP aktif pada komputer Linux",
+        "perintah": "ip -br addr",
+        "indikator": "Interface LAN menampilkan IP dan prefix sesuai rencana"
+      },
+      {
+        "langkah": "Uji koneksi ke gateway lokal",
+        "perintah": "ping -c 4 192.168.10.1",
+        "indikator": "0% packet loss"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Jumlah host valid pada jaringan dengan prefix /26 adalah...",
+        "opsi": [
+          "30",
+          "62",
+          "64",
+          "126"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Total alamat /26 adalah 64, dikurangi network dan broadcast menjadi 62 host valid."
+      },
+      {
+        "tanya": "Manakah yang termasuk alamat IP privat RFC 1918?",
+        "opsi": [
+          "8.8.8.8",
+          "172.20.10.5",
+          "200.10.5.1",
+          "114.122.1.1"
+        ],
+        "jawaban": 1,
+        "pembahasan": "172.20.10.5 berada di dalam blok privat 172.16.0.0/12."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Perhitungan FLSM akurat tanpa overlap",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Tabel IP plan dasar lengkap",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Konfigurasi IP & uji ping berhasil",
+        "bobot": "35%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-perencanaan-xii",
+    "kode": "TKJ-01-XII",
+    "kelas": "XII",
+    "kategori": "Perencanaan Jaringan",
+    "judul": "Perancangan IP Plan VLSM, IPv6 & Segmentasi Enterprise",
+    "ringkasan": "Perancangan pengalamatan efisien menggunakan VLSM, pengenalan dual-stack IPv6, serta pemetaan VLAN dan dokumentasi topologi logis skala sekolah/enterprise.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XII",
+    "prasyarat": "Subnetting FLSM/CIDR (Kelas XI) dan konsep dasar routing.",
+    "elemen": {
+      "nama": "Perencanaan dan Pengalamatan Jaringan",
+      "cp": "Peserta didik mampu merancang skema pengalamatan efisien berbasis VLSM/IPv6 dan segmentasi VLAN untuk topologi multi-gedung.",
+      "tp": [
+        "Mengalokasikan subnet IPv4 secara efisien menggunakan VLSM dari kebutuhan terbesar ke terkecil.",
+        "Menyusun rencana pengalamatan IPv6 dasar (prefix /64) untuk segmen LAN.",
+        "Memetakan VLAN ID, gateway, dan tabel ARP/routing dalam dokumen IP plan."
+      ],
+      "atp": [
+        "Sesi 1: Analisis kebutuhan host multi-departemen dan VLSM.",
+        "Sesi 2: Pemetaan VLAN ID, subnet IPv6 /64, dan DHCP pool.",
+        "Sesi 3: Review desain dan verifikasi keterjangkauan antar-segmen."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. VLSM (Variable Length Subnet Mask)",
+          "isi": "Alokasikan blok IP dari segmen dengan kebutuhan host terbesar terlebih dahulu agar tidak terjadi pemborosan dan tumpang tindih."
+        },
+        {
+          "judul": "2. Pengenalan IPv6 /64",
+          "isi": "IPv6 memiliki 128 bit; satu subnet LAN standar umumnya menggunakan prefix /64 untuk mendukung SLAAC."
+        },
+        {
+          "judul": "3. Dokumentasi IP Plan Enterprise",
+          "isi": "Sertakan VLAN ID, gateway standar (.1/.254), rentang statis server, dan DHCP pool klien."
+        }
+      ],
+      "catatanTeknis": "Gunakan prefix /30 atau /31 khusus untuk tautan point-to-point antar router agar hemat alamat.",
+      "tabelReferensi": {
+        "judul": "Contoh Alokasi VLSM Multi-Segmen",
+        "kolom": [
+          "Segmen",
+          "Kebutuhan Host",
+          "Prefix",
+          "Host Valid"
+        ],
+        "baris": [
+          [
+            "Lab TKJ",
+            "60 host",
+            "/26",
+            "62"
+          ],
+          [
+            "Ruang Guru",
+            "25 host",
+            "/27",
+            "30"
+          ],
+          [
+            "Server Lokal",
+            "10 host",
+            "/28",
+            "14"
+          ],
+          [
+            "Link Router",
+            "2 host",
+            "/30",
+            "2"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Hitung subnet VLSM untuk 60, 25, 10, dan 2 host",
+        "perintah": "ipcalc 192.168.50.0/24",
+        "indikator": "Blok /26, /27, /28, /30 tidak tumpang tindih"
+      },
+      {
+        "langkah": "Periksa tabel routing dan alamat IPv4/IPv6",
+        "perintah": "ip -br addr && ip route show",
+        "indikator": "Gateway dan rute default tampil benar"
+      },
+      {
+        "langkah": "Uji ping dan verifikasi tetangga ARP",
+        "perintah": "ping -c 3 192.168.50.1 && ip neigh",
+        "indikator": "0% packet loss dan MAC gateway REACHABLE"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Prefix IPv4 yang paling hemat untuk koneksi point-to-point antar dua router adalah...",
+        "opsi": [
+          "/24",
+          "/28",
+          "/30",
+          "/32"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Prefix /30 memiliki 2 alamat host valid untuk dua ujung router."
+      },
+      {
+        "tanya": "Urutan yang benar saat menghitung alokasi VLSM adalah...",
+        "opsi": [
+          "Acak",
+          "Dari kebutuhan host terkecil",
+          "Dari kebutuhan host terbesar",
+          "Berdasarkan nama ruang"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Memulai dari kebutuhan terbesar memastikan batas blok alamat tetap rapi dan bebas overlap."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Perhitungan VLSM akurat tanpa overlap",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Pemetaan VLAN & dokumentasi IPv6 rapi",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Verifikasi routing & ARP lengkap",
+        "bobot": "35%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-kabel-nirkabel-xi",
+    "kode": "TKJ-02-XI",
+    "kelas": "XI",
+    "kategori": "Infrastruktur Jaringan",
+    "judul": "Pengkabelan UTP (T568B) & Instalasi Wi-Fi Dasar",
+    "ringkasan": "Terminasi kabel UTP Cat5e/Cat6 standar T568B, pengujian kabel LAN, serta konfigurasi awal Access Point dan SSID kelas.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XI",
+    "prasyarat": "Pengenalan alat kerja jaringan (crimping tool, LAN tester).",
+    "elemen": {
+      "nama": "Teknologi Jaringan Kabel dan Nirkabel",
+      "cp": "Peserta didik mampu membuat kabel jaringan tembaga sesuai standar T568B serta mengonfigurasi Access Point dasar.",
+      "tp": [
+        "Melakukan terminasi RJ-45 standar T568B dan mengujinya dengan LAN tester.",
+        "Membedakan kabel straight-through dan crossover beserta penggunaannya.",
+        "Mengonfigurasi SSID dan keamanan WPA2-PSK pada Access Point."
+      ],
+      "atp": [
+        "Sesi 1: Pengenalan media tembaga UTP/STP dan standar warna T568B.",
+        "Sesi 2: Praktik crimping dan pengujian kontinuitas kabel.",
+        "Sesi 3: Instalasi AP sederhana dan uji koneksi klien."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Standar Pengkabelan T568B",
+          "isi": "Urutan pin T568B: Putih-Oranye, Oranye, Putih-Hijau, Biru, Putih-Biru, Hijau, Putih-Cokelat, Cokelat."
+        },
+        {
+          "judul": "2. Batas Jarak Ethernet Tembaga",
+          "isi": "Ethernet standar pada kabel twisted pair mendukung jarak maksimal 100 meter per segmen tanpa repeater/switch."
+        },
+        {
+          "judul": "3. Wi-Fi Dasar & WPA2-PSK",
+          "isi": "Gunakan enkripsi WPA2-AES dengan kata sandi kuat untuk menghindari akses ilegal pada hotspot ruang belajar."
+        }
+      ],
+      "catatanTeknis": "Pastikan jaket luar kabel UTP ikut terjepit di dalam konektor RJ-45 agar terminasi kuat dan tidak mudah putus.",
+      "tabelReferensi": {
+        "judul": "Perbandingan Kabel UTP Populer",
+        "kolom": [
+          "Kategori",
+          "Bandwidth Maks",
+          "Jarak Maks",
+          "Kegunaan"
+        ],
+        "baris": [
+          [
+            "Cat5e",
+            "1 Gbps",
+            "100 m",
+            "LAN kantor/sekolah standar"
+          ],
+          [
+            "Cat6",
+            "1–10 Gbps (pendek)",
+            "100 m (1G)",
+            "Drop kabel meja modern"
+          ],
+          [
+            "Cat6A",
+            "10 Gbps",
+            "100 m",
+            "Ruang server / densitas tinggi"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Cek status link fisik kartu jaringan kabel",
+        "perintah": "ip -br link",
+        "indikator": "Interface Ethernet berstatus UP (LOWER_UP)"
+      },
+      {
+        "langkah": "Pindai SSID Wi-Fi yang tersedia di sekitar lab",
+        "perintah": "nmcli dev wifi list",
+        "indikator": "SSID target tampil dengan keamanan WPA2/WPA3"
+      },
+      {
+        "langkah": "Uji ping stabil ke gateway Wi-Fi/LAN",
+        "perintah": "ping -c 10 192.168.10.1",
+        "indikator": "0% packet loss dan waktu respons stabil"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Jarak maksimal standar untuk segmen kabel Ethernet UTP Cat5e/Cat6 adalah...",
+        "opsi": [
+          "50 m",
+          "100 m",
+          "500 m",
+          "1000 m"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Standar IEEE 802.3 menetapkan batas jarak 100 meter untuk kabel tembaga twisted pair."
+      },
+      {
+        "tanya": "Warna kabel pada pin 1 dan 2 standar T568B adalah...",
+        "opsi": [
+          "Putih-Hijau, Hijau",
+          "Putih-Oranye, Oranye",
+          "Putih-Biru, Biru",
+          "Putih-Cokelat, Cokelat"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Pin 1 dan 2 pada T568B adalah Putih-Oranye dan Oranye."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Crimping RJ-45 T568B rapi dan lulus LAN tester",
+        "bobot": "40%"
+      },
+      {
+        "kriteria": "Konfigurasi SSID & WPA2-PSK benar",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Dokumentasi uji konektivitas lengkap",
+        "bobot": "30%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-kabel-nirkabel-xii",
+    "kode": "TKJ-02-XII",
+    "kelas": "XII",
+    "kategori": "Infrastruktur Jaringan",
+    "judul": "Fiber Optik & Optimasi Wi-Fi Multi-AP (Site Survey)",
+    "ringkasan": "Perancangan backbone serat optik, pengukuran redaman dasar, serta optimasi kanal non-overlapping 2.4/5 GHz dan keamanan WPA3/802.1X pada lingkungan padat.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XII",
+    "prasyarat": "Pengkabelan UTP & Wi-Fi dasar (Kelas XI).",
+    "elemen": {
+      "nama": "Teknologi Jaringan Kabel dan Nirkabel",
+      "cp": "Peserta didik mampu mengevaluasi media fiber optik dan mengoptimalkan jaringan nirkabel multi-AP bebas interferensi.",
+      "tp": [
+        "Membedakan karakteristik fiber Single-Mode dan Multi-Mode untuk backbone antar-gedung.",
+        "Menentukan kanal non-overlapping 2.4 GHz (1, 6, 11) dan 5 GHz untuk meminimalkan interferensi.",
+        "Melakukan uji kualitas sinyal (RSSI/SNR) dan menyusun rekomendasi penempatan AP."
+      ],
+      "atp": [
+        "Sesi 1: Fiber optik (SMF vs MMF, konektor LC/SC, attenuation).",
+        "Sesi 2: Perencanaan kanal Wi-Fi multi-AP dan lebar kanal 20/40/80 MHz.",
+        "Sesi 3: Site survey sederhana dan analisis interferensi."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Fiber Optik Single-Mode vs Multi-Mode",
+          "isi": "Single-Mode (SMF) cocok untuk jarak jauh antar-gedung karena dispersi rendah; Multi-Mode (MMF) hemat untuk backbone pendek di dalam gedung."
+        },
+        {
+          "judul": "2. Kanal Non-Overlapping 2.4 GHz",
+          "isi": "Di area padat gunakan hanya kanal 1, 6, dan 11 dengan lebar 20 MHz untuk menekan co-channel interference."
+        },
+        {
+          "judul": "3. Pita 5 GHz & Densitas Tinggi",
+          "isi": "Gunakan 5 GHz untuk ruang kelas atau lab padat karena memiliki lebih banyak kanal bersih dan throughput tinggi."
+        },
+        {
+          "judul": "4. Fusion Splicing & Pengukuran OPM/OTDR",
+          "isi": "Penyambungan serat optik membutuhkan cleaving presisi (< 0.5°), protection sleeve, dan target estimasi loss ≤ 0.05 dB. OPM mengukur daya terima (dBm), sedangkan OTDR memetakan jarak sambungan, konektor, atau titik putus."
+        }
+      ],
+      "catatanTeknis": "Hindari lebar kanal 40 MHz pada pita 2,4 GHz di lingkungan sekolah yang memiliki banyak Access Point. Pada praktikum fiber optik, wajib buang potongan kaca ke disposal bin dan jangan menatap langsung ujung laser aktif.",
+      "tabelReferensi": {
+        "judul": "Perbandingan Media Backbone, FTTH & Pita Wi-Fi",
+        "kolom": [
+          "Media / Pita",
+          "Keunggulan",
+          "Batasan / Standar",
+          "Kasus Pakai"
+        ],
+        "baris": [
+          [
+            "Fiber SMF",
+            "Jarak km & kebal EMI",
+            "Splice ≤ 0.05 dB, Konektor ≤ 0.30 dB",
+            "Antar-gedung / FTTH"
+          ],
+          [
+            "Wi-Fi 2.4 GHz",
+            "Jangkauan lebih jauh",
+            "Kanal padat (1/6/11)",
+            "Area luar / IoT"
+          ],
+          [
+            "Wi-Fi 5 GHz",
+            "Cepat & sedikit gangguan",
+            "Tembus dinding lebih lemah",
+            "Lab & kelas padat"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Analisis kanal dan kekuatan sinyal AP di sekitar",
+        "perintah": "nmcli -f SSID,BSSID,CHAN,SIGNAL,SECURITY dev wifi list",
+        "indikator": "Terlihat pemetaan kanal dan overlap AP sekitar"
+      },
+      {
+        "langkah": "Cek detail tautan nirkabel aktif",
+        "perintah": "iw dev && iwconfig 2>/dev/null || true",
+        "indikator": "Bit rate dan frekuensi aktif terbaca"
+      },
+      {
+        "langkah": "Uji stabilitas latensi dan jitter saat bergerak",
+        "perintah": "ping -i 0.2 -c 25 192.168.50.1",
+        "indikator": "Jitter rendah tanpa lonjakan packet loss"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Kombinasi kanal non-overlapping standar pada Wi-Fi 2,4 GHz (20 MHz) adalah...",
+        "opsi": [
+          "1, 2, 3",
+          "1, 6, 11",
+          "3, 7, 12",
+          "5, 9, 13"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Kanal 1, 6, dan 11 tidak saling tumpang tindih secara spektrum."
+      },
+      {
+        "tanya": "Media yang paling tepat untuk backbone antar-gedung dengan gangguan EMI tinggi adalah...",
+        "opsi": [
+          "Cat5e UTP",
+          "Fiber optik",
+          "Koaksial",
+          "Bluetooth"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Fiber optik menghantarkan cahaya sehingga kebal interferensi elektromagnetik."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Pemilihan jenis fiber & konektor tepat",
+        "bobot": "25%"
+      },
+      {
+        "kriteria": "Perencanaan kanal multi-AP bebas konflik",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Laporan site survey & analisis sinyal akurat",
+        "bobot": "45%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-perangkat-xi",
+    "kode": "TKJ-04-XI",
+    "kelas": "XI",
+    "kategori": "Administrasi Infrastruktur Jaringan",
+    "judul": "Konfigurasi Dasar Router & Switch (DHCP, NAT & Gateway)",
+    "ringkasan": "Pemasangan fisik perangkat, konfigurasi IP interface LAN/WAN, DHCP Server, NAT masquerade, dan backup dasar pada router/switch lab.",
+    "alokasiJP": "16 JP (4 x Pertemuan)",
+    "fase": "Fase F — Kelas XI",
+    "prasyarat": "Pengalamatan IPv4 dasar dan kabel LAN.",
+    "elemen": {
+      "nama": "Pemasangan dan Konfigurasi Perangkat Jaringan",
+      "cp": "Peserta didik mampu memasang dan mengonfigurasi layanan dasar router (IP, DHCP, NAT) serta melakukan backup konfigurasi.",
+      "tp": [
+        "Mengatur identitas perangkat, kredensial admin, dan IP interface LAN/WAN.",
+        "Mengonfigurasi DHCP Server untuk distribusi IP otomatis kepada klien lab.",
+        "Menerapkan NAT masquerade agar klien LAN dapat mengakses jaringan luar."
+      ],
+      "atp": [
+        "Sesi 1: Mounting perangkat, pelabelan kabel, dan akses manajemen.",
+        "Sesi 2: Konfigurasi IP LAN/WAN dan default route.",
+        "Sesi 3: Setup DHCP pool dan DNS forwarder.",
+        "Sesi 4: NAT masquerade, uji koneksi, dan ekspor konfigurasi."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Interface LAN vs WAN",
+          "isi": "WAN terhubung ke sumber internet/upstream, sedangkan LAN melayani segmen lokal klien sekolah."
+        },
+        {
+          "judul": "2. DHCP Server",
+          "isi": "DHCP otomatis membagikan IP, subnet mask, gateway, dan DNS kepada klien agar admin tidak perlu setting satu per satu."
+        },
+        {
+          "judul": "3. NAT Masquerade",
+          "isi": "NAT menerjemahkan alamat IP privat klien menjadi IP publik/upstream router saat keluar ke jaringan luar."
+        }
+      ],
+      "catatanTeknis": "Ganti password default perangkat jaringan sesegera mungkin sebelum dihubungkan ke jaringan bersama.",
+      "tabelReferensi": {
+        "judul": "Checklist Konfigurasi Dasar Router",
+        "kolom": [
+          "Item",
+          "Fungsi",
+          "Contoh Perintah MikroTik"
+        ],
+        "baris": [
+          [
+            "IP Address",
+            "Menetapkan IP LAN/WAN",
+            "/ip address print"
+          ],
+          [
+            "DHCP Lease",
+            "Cek klien penerima IP",
+            "/ip dhcp-server lease print"
+          ],
+          [
+            "NAT",
+            "Berbagi akses WAN",
+            "/ip firewall nat print"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Periksa status interface dan alamat IP router",
+        "perintah": "/interface print && /ip address print",
+        "indikator": "LAN dan WAN aktif dengan IP sesuai topologi"
+      },
+      {
+        "langkah": "Verifikasi pembagian IP pada klien DHCP",
+        "perintah": "/ip dhcp-server lease print",
+        "indikator": "Status klien 'bound' dengan IP dari pool"
+      },
+      {
+        "langkah": "Simpan cadangan konfigurasi dasar",
+        "perintah": "/export file=backup-xi",
+        "indikator": "File backup-xi.rsc terbentuk di Files"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Fungsi utama NAT masquerade pada router sekolah adalah...",
+        "opsi": [
+          "Membagi kabel UTP",
+          "Menerjemahkan IP privat LAN ke IP WAN",
+          "Menghapus cache DNS",
+          "Mengunci MAC address"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Masquerade memungkinkan banyak host IP privat mengakses jaringan luar melalui satu IP WAN router."
+      },
+      {
+        "tanya": "Layanan yang otomatis membagikan IP, gateway, dan DNS ke klien disebut...",
+        "opsi": [
+          "SSH",
+          "DHCP",
+          "FTP",
+          "SNMP"
+        ],
+        "jawaban": 1,
+        "pembahasan": "DHCP (Dynamic Host Configuration Protocol) mengelola alokasi IP dinamis."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Instalasi fisik & pelabelan kabel rapi",
+        "bobot": "20%"
+      },
+      {
+        "kriteria": "IP, DHCP, dan NAT berfungsi normal",
+        "bobot": "50%"
+      },
+      {
+        "kriteria": "Backup konfigurasi berhasil disimpan",
+        "bobot": "30%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-perangkat-xii",
+    "kode": "TKJ-04-XII",
+    "kelas": "XII",
+    "kategori": "Administrasi Infrastruktur Jaringan",
+    "judul": "VLAN Trunking, Inter-VLAN Routing & Backup/Failover",
+    "ringkasan": "Implementasi port access/trunk IEEE 802.1Q, routing antar-VLAN, routing statis/dinamis dasar, NTP logging, serta strategi backup dan rollback konfigurasi.",
+    "alokasiJP": "16 JP (4 x Pertemuan)",
+    "fase": "Fase F — Kelas XII",
+    "prasyarat": "Konfigurasi dasar router/switch (Kelas XI) dan VLSM.",
+    "elemen": {
+      "nama": "Pemasangan dan Konfigurasi Perangkat Jaringan",
+      "cp": "Peserta didik mampu mengonfigurasi VLAN trunking, inter-VLAN routing, serta manajemen backup/pemulihan perangkat jaringan.",
+      "tp": [
+        "Mengonfigurasi port access dan trunk (802.1Q) antar switch/router.",
+        "Menerapkan inter-VLAN routing (router-on-a-stick) dan tabel routing.",
+        "Melakukan ekspor versi konfigurasi, sinkronisasi NTP, dan uji pemulihan."
+      ],
+      "atp": [
+        "Sesi 1: Desain VLAN ID dan pemetaan port switch.",
+        "Sesi 2: Konfigurasi trunking 802.1Q dan sub-interface router.",
+        "Sesi 3: Routing statis/antar-segmen dan NTP/logging.",
+        "Sesi 4: Backup/rollback dan dokumentasi topologi akhir."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Access vs Trunk (802.1Q)",
+          "isi": "Port access hanya membawa satu VLAN menuju host akhir, sedangkan port trunk membawa banyak VLAN ber-tag antar perangkat jaringan."
+        },
+        {
+          "judul": "2. Inter-VLAN Routing",
+          "isi": "Router atau switch Layer 3 diperlukan agar perangkat dari VLAN berbeda dapat saling berkomunikasi secara terkontrol."
+        },
+        {
+          "judul": "3. Backup & Rollback",
+          "isi": "Lakukan ekspor teks konfigurasi sebelum setiap perubahan besar agar mudah kembali ke kondisi normal jika terjadi salah konfigurasi."
+        }
+      ],
+      "catatanTeknis": "Pastikan ID VLAN dan konfigurasi tagging di kedua ujung kabel trunk selalu identik.",
+      "tabelReferensi": {
+        "judul": "Checklist Verifikasi Lanjutan",
+        "kolom": [
+          "Komponen",
+          "Indikator Normal",
+          "Contoh Perintah"
+        ],
+        "baris": [
+          [
+            "Routing Table",
+            "Rute aktif tanpa loop",
+            "/ip route print"
+          ],
+          [
+            "VLAN",
+            "Tagging konsisten",
+            "/interface vlan print"
+          ],
+          [
+            "Arsip",
+            "Ekspor konfigurasi siap",
+            "/export show-sensitive file=lab-tkj12"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Cek daftar VLAN dan interface aktif pada router",
+        "perintah": "/interface vlan print && /ip address print",
+        "indikator": "Semua VLAN ID aktif dengan gateway masing-masing"
+      },
+      {
+        "langkah": "Uji tabel routing dan keterjangkauan gateway",
+        "perintah": "/ip route print && /ping 192.168.50.1 count=4",
+        "indikator": "Gateway aktif, 0% packet loss"
+      },
+      {
+        "langkah": "Ekspor konfigurasi penuh sebelum menutup sesi",
+        "perintah": "/export show-sensitive file=lab-tkj12",
+        "indikator": "File konfigurasi cadangan tersimpan aman"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Fungsi utama port trunk pada switch terkelola adalah...",
+        "opsi": [
+          "Membatasi satu MAC address",
+          "Meneruskan banyak VLAN dalam satu tautan",
+          "Menggantikan NAT",
+          "Menonaktifkan DHCP"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Trunking menggunakan tagging 802.1Q untuk membawa trafik multi-VLAN melalui satu link."
+      },
+      {
+        "tanya": "Langkah paling aman sebelum mengubah aturan routing besar adalah...",
+        "opsi": [
+          "Menghapus log",
+          "Membuat backup konfigurasi",
+          "Mematikan port fisik",
+          "Mengganti kabel daya"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Backup memudahkan rollback cepat apabila perubahan memutus akses."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "VLAN & trunking 802.1Q berfungsi benar",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Inter-VLAN routing & tabel rute valid",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Backup & dokumentasi perubahan lengkap",
+        "bobot": "30%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-keamanan-xi",
+    "kode": "TKJ-03-XI",
+    "kelas": "XI",
+    "kategori": "Keamanan Jaringan",
+    "judul": "Dasar Keamanan Jaringan, Ancaman & Kontrol Akses",
+    "ringkasan": "Prinsip CIA Triad, pengenalan ancaman umum (phishing, malware, brute-force), manajemen kata sandi kuat, dan konsep dasar firewall/ACL.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XI",
+    "prasyarat": "Dasar pengalamatan IP dan penggunaan perangkat jaringan.",
+    "elemen": {
+      "nama": "Keamanan Jaringan",
+      "cp": "Peserta didik mampu memahami prinsip keamanan informasi, mengidentifikasi ancaman dasar jaringan, dan menerapkan kontrol akses awal.",
+      "tp": [
+        "Menjelaskan konsep Confidentiality, Integrity, dan Availability (CIA Triad).",
+        "Mengidentifikasi ancaman dasar seperti sniffing, phishing, dan brute-force.",
+        "Menerapkan kebijakan password kuat dan pengecekan port aktif dasar."
+      ],
+      "atp": [
+        "Sesi 1: Pengantar CIA Triad dan etika keamanan siber.",
+        "Sesi 2: Klasifikasi ancaman dan risiko konfigurasi default.",
+        "Sesi 3: Audit dasar layanan aktif pada host lab."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. CIA Triad",
+          "isi": "Keamanan jaringan menjaga kerahasiaan data (Confidentiality), keutuhan data (Integrity), dan ketersediaan layanan (Availability)."
+        },
+        {
+          "judul": "2. Risiko Kredensial Default",
+          "isi": "Kata sandi bawaan pabrik memudahkan serangan brute-force maupun akses tanpa izin di jaringan lokal."
+        },
+        {
+          "judul": "3. Least Privilege",
+          "isi": "Berikan hak akses dan buka port layanan seperlunya sesuai kebutuhan tugas pengguna."
+        }
+      ],
+      "catatanTeknis": "Lakukan seluruh pengujian keamanan hanya di lingkungan laboratorium terisolasi dengan izin guru.",
+      "tabelReferensi": {
+        "judul": "Ancaman Dasar & Mitigasi Awal",
+        "kolom": [
+          "Ancaman",
+          "Dampak",
+          "Mitigasi Dasar"
+        ],
+        "baris": [
+          [
+            "Brute-Force",
+            "Akun admin diambil alih",
+            "Password kuat & batasi percobaan"
+          ],
+          [
+            "Port Terbuka",
+            "Permukaan serangan luas",
+            "Tutup layanan tak terpakai"
+          ],
+          [
+            "Phishing",
+            "Pencurian kredensial",
+            "Verifikasi sumber & edukasi pengguna"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Cek daftar port/soket TCP dan UDP yang terbuka di Linux",
+        "perintah": "ss -tulpn",
+        "indikator": "Teridentifikasi layanan mana saja yang sedang listening"
+      },
+      {
+        "langkah": "Periksa status firewall host saat ini",
+        "perintah": "sudo ufw status",
+        "indikator": "Status firewall diketahui (active/inactive)"
+      },
+      {
+        "langkah": "Catat pengguna yang sedang login di sistem",
+        "perintah": "who && last -n 5",
+        "indikator": "Riwayat login tampil rapi"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Huruf 'A' dalam CIA Triad mewakili...",
+        "opsi": [
+          "Authentication",
+          "Availability",
+          "Authorization",
+          "Auditing"
+        ],
+        "jawaban": 1,
+        "pembahasan": "CIA Triad terdiri dari Confidentiality, Integrity, dan Availability (ketersediaan layanan)."
+      },
+      {
+        "tanya": "Prinsip memberikan akses minimum yang dibutuhkan saja disebut...",
+        "opsi": [
+          "Default Allow",
+          "Least Privilege",
+          "Open Relay",
+          "Port Mirroring"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Least privilege menekan risiko penyalahgunaan atau kesalahan konfigurasi."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Pemahaman CIA Triad & etika uji lab tepat",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Identifikasi port/layanan aktif akurat",
+        "bobot": "40%"
+      },
+      {
+        "kriteria": "Rekomendasi mitigasi dasar logis",
+        "bobot": "30%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-keamanan-xii",
+    "kode": "TKJ-03-XII",
+    "kelas": "XII",
+    "kategori": "Keamanan Jaringan",
+    "judul": "Hardening Firewall Stateful, Segmentasi & Analisis Log",
+    "ringkasan": "Penerapan defense in depth, aturan firewall stateful/ACL default deny, pengamanan akses admin, serta sinkronisasi NTP dan analisis log autentikasi.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XII",
+    "prasyarat": "Dasar keamanan jaringan (Kelas XI) dan konfigurasi Linux/router.",
+    "elemen": {
+      "nama": "Keamanan Jaringan",
+      "cp": "Peserta didik mampu merancang dan menerapkan kebijakan firewall stateful, segmentasi, dan audit log untuk memitigasi ancaman jaringan.",
+      "tp": [
+        "Menerapkan kebijakan default deny dan urutan rule stateful firewall yang benar.",
+        "Mengamankan jalur administrasi (SSH allowlist IP, key auth) dan menyegmentasi trafik.",
+        "Menganalisis log autentikasi serta menguji ulang port terbuka dari sisi klien."
+      ],
+      "atp": [
+        "Sesi 1: Pemetaan permukaan serangan dan defense in depth.",
+        "Sesi 2: Penyusunan rule firewall ingress/egress dan isolasi VLAN.",
+        "Sesi 3: Analisis log SSH/firewall dan verifikasi hardening ulang."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Defense in Depth",
+          "isi": "Gabungkan beberapa lapis pertahanan: segmentasi VLAN, firewall perimeter/host, autentikasi kuat, dan pembaruan keamanan."
+        },
+        {
+          "judul": "2. Urutan Rule Firewall",
+          "isi": "Evaluasi berjalan dari atas ke bawah: izinkan akses admin/established yang sah terlebih dahulu, lalu tutup sisanya dengan default deny/drop."
+        },
+        {
+          "judul": "3. Korelasi Log & NTP",
+          "isi": "Sinkronisasi waktu (NTP) penting agar stempel waktu log lintas perangkat selaras saat investigasi insiden."
+        },
+        {
+          "judul": "4. Pengenalan IDS/IPS, VPN & Audit Nmap",
+          "isi": "IDS/IPS mendeteksi dan mencegah trafik mencurigakan, VPN mengenkripsi jalur komunikasi jarak jauh, dan Nmap (hanya di lab terisolasi) dipakai memetakan port terbuka untuk evaluasi hardening."
+        }
+      ],
+      "catatanTeknis": "Pastikan aturan allow IP admin/SSH berada di atas aturan drop-all agar tidak mengunci akses sendiri. Pemindaian Nmap hanya boleh dilakukan di jaringan lab berizin.",
+      "tabelReferensi": {
+        "judul": "Kontrol Keamanan Lanjutan Lab",
+        "kolom": [
+          "Lapisan",
+          "Kontrol Mitigasi",
+          "Bukti Verifikasi"
+        ],
+        "baris": [
+          [
+            "Firewall",
+            "Default deny + allow spesifik",
+            "ufw status verbose"
+          ],
+          [
+            "Akses Admin",
+            "Key auth, VPN & allowlist subnet",
+            "journalctl -u ssh"
+          ],
+          [
+            "Audit",
+            "Scan ulang port terbuka (Nmap/nc)",
+            "nmap -sV atau nc -zv dari klien"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": "Audit kebijakan firewall dan soket yang mendengarkan",
+        "perintah": "sudo ufw status verbose && ss -tulpn",
+        "indikator": "Hanya port layanan yang diizinkan yang terbuka"
+      },
+      {
+        "langkah": "Tinjau log autentikasi SSH terbaru",
+        "perintah": "sudo journalctl -u ssh -n 30 --no-pager",
+        "indikator": "Anomali percobaan login dapat diidentifikasi"
+      },
+      {
+        "langkah": "Uji akses port dari host klien sesuai kebijakan",
+        "perintah": "nc -zv -w 3 192.168.50.10 22 80 443",
+        "indikator": "Port terizinkan terbuka, port terblokir tertutup"
+      }
+    ],
+    "kuis": [
+      {
+        "tanya": "Kebijakan dasar firewall yang paling sesuai prinsip least privilege adalah...",
+        "opsi": [
+          "Allow all incoming",
+          "Default deny lalu izinkan spesifik",
+          "Menonaktifkan firewall",
+          "Membuka semua port UDP"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Default deny meminimalkan eksposur layanan yang tidak perlu."
+      },
+      {
+        "tanya": "Mengapa NTP penting dalam keamanan jaringan?",
+        "opsi": [
+          "Mempercepat kabel",
+          "Menyamakan stempel waktu log lintas perangkat",
+          "Menggantikan TLS",
+          "Menghapus subnet mask"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Stempel waktu yang sinkron memudahkan korelasi kejadian saat analisis insiden."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Kepatuhan etika & isolasi lab",
+        "bobot": "20%"
+      },
+      {
+        "kriteria": "Rule firewall & segmentasi sesuai kebijakan",
+        "bobot": "40%"
+      },
+      {
+        "kriteria": "Analisis log & verifikasi ulang akurat",
+        "bobot": "40%"
+      }
+    ]
+  },
+  {
+    "id": "tkj-asj-xi",
+    "kode": "TKJ-ASJ-05-XI",
+    "kelas": "XI",
+    "kategori": "Administrasi Sistem Jaringan",
+    "judul": "Dasar Linux Server, CLI, User & Manajemen Paket",
+    "ringkasan": "Penguasaan dasar CLI Linux server, struktur direktori, manajemen user & permission, kontrol layanan systemd, serta manajemen paket APT untuk praktik laboratorium TKJ.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XI",
+    "prasyarat": "Pengenalan sistem operasi dan akses terminal dasar.",
+    "elemen": {
+      "nama": "Administrasi Sistem Jaringan (ASJ)",
+      "cp": "Peserta didik mampu mengoperasikan CLI Linux server, mengelola pengguna dan hak akses file, mengontrol layanan systemd, serta memperbarui paket sistem dengan aman.",
+      "tp": [
+        "Menavigasi struktur direktori Linux dan memeriksa status sumber daya server.",
+        "Mengelola akun pengguna, grup, serta hak akses file/direktori (rwx/oktal).",
+        "Mengontrol layanan systemd dan memperbarui indeks serta paket menggunakan APT."
+      ],
+      "atp": [
+        "Sesi 1: Struktur direktori, navigasi CLI, dan inspeksi sistem.",
+        "Sesi 2: Manajemen user, grup, dan permission file/folder.",
+        "Sesi 3: Manajemen paket APT dan verifikasi status layanan dasar."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Struktur Direktori Linux",
+          "isi": "Konfigurasi disimpan di /etc, data layanan web di /var/www, dan catatan log sistem di /var/log."
+        },
+        {
+          "judul": "2. Hak Akses (Permission)",
+          "isi": "Setiap file memiliki izin read (r=4), write (w=2), execute (x=1) untuk owner, group, dan others."
+        },
+        {
+          "judul": "3. Kontrol Layanan (systemd)",
+          "isi": "Gunakan systemctl untuk menjalankan (start), menghentikan (stop), memuat ulang (restart), dan memeriksa status layanan."
+        },
+        {
+          "judul": "Modul ASJ",
+          "isi": "Materi lebih lengkap buka di [modul](./xi/index.html)"
+        }
+      ],
+      "catatanTeknis": "",
+      "tabelReferensi": {
+        "judul": "Perintah Dasar Linux Server",
+        "kolom": [
+          "Kebutuhan",
+          "Perintah",
+          "Keterangan"
+        ],
+        "baris": [
+          [
+            "Cek direktori",
+            "pwd && ls -la",
+            "Tampilkan lokasi & file tersembunyi"
+          ],
+          [
+            "Update paket",
+            "sudo apt update",
+            "Sinkronisasi indeks repositori"
+          ],
+          [
+            "Cek layanan",
+            "sudo systemctl status ssh",
+            "Melihat status daemon aktif"
+          ],
+          [
+            "Manajemen file",
+            "mkdir -p praktik-tkj && cp /etc/hostname praktik-tkj/host.txt",
+            "Buat direktori & salin file konfigurasi"
+          ],
+          [
+            "Manajemen user",
+            "sudo useradd -m praktikan && sudo usermod -aG sudo praktikan",
+            "Tambah user baru & hak sudo"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": 1,
+        "judul": "Periksa versi OS, ruang disk, dan memori server",
+        "deskripsi": "",
+        "perintah": "lsb_release -a 2>/dev/null || cat /etc/os-release && df -h && free -h",
+        "verifikasi": "Informasi sistem tampil lengkap tanpa error"
+      },
+      {
+        "langkah": 2,
+        "judul": "Buat folder kerja dan atur permission dasar",
+        "deskripsi": "",
+        "perintah": "mkdir -p ~/praktik-tkj && chmod 750 ~/praktik-tkj && ls -ld ~/praktik-tkj",
+        "verifikasi": "Permission direktori bernilai drwxr-x---"
+      },
+      {
+        "langkah": 3,
+        "judul": "Perbarui indeks repositori APT",
+        "deskripsi": "",
+        "perintah": "sudo apt update",
+        "verifikasi": "Daftar paket terperbarui dengan rapi"
+      }
+    ],
+    "kuis": [
+      {
+        "pertanyaan": "Direktori utama penyimpanan file konfigurasi sistem di Linux adalah...",
+        "opsi": [
+          "/var",
+          "/etc",
+          "/home",
+          "/tmp"
+        ],
+        "jawaban": 1,
+        "pembahasan": "File konfigurasi layanan Linux tersimpan di dalam /etc."
+      },
+      {
+        "pertanyaan": "Nilai oktal permission untuk rwxr-xr-x adalah...",
+        "opsi": [
+          "644",
+          "700",
+          "755",
+          "777"
+        ],
+        "jawaban": 2,
+        "pembahasan": "rwx=7, r-x=5, r-x=5 sehingga nilainya 755."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Navigasi CLI & inspeksi sistem benar",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Pengelolaan user & permission tepat",
+        "bobot": "35%"
+      },
+      {
+        "kriteria": "Manajemen paket APT tanpa error",
+        "bobot": "30%"
+      }
+    ]
+  },
+  {
+    "id": "asj-linux-server-xii",
+    "kode": "TKJ-ASJ-05-XII",
+    "kelas": "XII",
+    "kategori": "Administrasi Sistem Jaringan",
+    "judul": "Konfigurasi SSH, Firewall UFW, dan Nginx di Linux",
+    "ringkasan": "Penguasaan layanan remote server aman menggunakan SSH, pembatasan lalu lintas dengan UFW, serta deployment web server Nginx pada Ubuntu/Debian Server.",
+    "alokasiJP": "12 JP (3 x Pertemuan)",
+    "fase": "Fase F — Kelas XII",
+    "prasyarat": "Dasar CLI Linux (Kelas XI), pengalamatan IPv4, dan akses terminal VM.",
+    "elemen": {
+      "nama": "Administrasi Sistem Jaringan (ASJ)",
+      "cp": "Peserta didik mampu menginstalasi, mengonfigurasi, dan menguji layanan jaringan berbasis Linux server (remote access, firewall host-based, dan web server) sesuai standar keamanan dasar.",
+      "tp": [
+        "Mengamankan akses remote SSH menggunakan pembatasan root login dan verifikasi sintaks.",
+        "Mengonfigurasi kebijakan firewall UFW (default deny incoming) dengan membuka port layanan yang diperlukan saja.",
+        "Menginstal dan memverifikasi web server Nginx dengan halaman virtual host sederhana."
+      ],
+      "atp": [
+        "Sesi 1: Pembaruan repositori, verifikasi IP statis, dan konfigurasi layanan OpenSSH.",
+        "Sesi 2: Perencanaan aturan port layanan dan penerapan firewall UFW.",
+        "Sesi 3: Instalasi Nginx, kustomisasi halaman index, dan pengujian konektivitas dari klien."
+      ]
+    },
+    "materi": {
+      "konsep": [
+        {
+          "judul": "1. Secure Shell (SSH)",
+          "isi": "SSH mengenkripsi administrasi jarak jauh (TCP 22). Nonaktifkan login root langsung (PermitRootLogin no) agar server lebih tahan terhadap brute-force."
+        },
+        {
+          "judul": "2. Firewall Host-Based (UFW)",
+          "isi": "Prinsip utama UFW adalah Default Deny Incoming: semua koneksi masuk ditolak kecuali port yang secara eksplisit diizinkan."
+        },
+        {
+          "judul": "3. Web Server Nginx",
+          "isi": "Nginx bekerja event-driven dan efisien melayani HTTP/HTTPS. Situs disimpan di /etc/nginx/sites-available/ dan diaktifkan via symlink ke /etc/nginx/sites-enabled/."
+        },
+        {
+          "judul": "4. Layanan Server Lanjutan (DNS, File & Database)",
+          "isi": "Cakupan ASJ Fase F mencakup DNS Server (Bind9, TCP/UDP 53), File Server (Samba/FTP), serta Database Server (MariaDB/MySQL) untuk mendukung aplikasi web lokal sekolah."
+        },
+        {
+          "judul": "5. Virtualisasi & Monitoring Server",
+          "isi": "Gunakan platform virtualisasi/container (Proxmox/VirtualBox/Docker) untuk isolasi layanan serta alat monitoring (Cacti/Zabbix/SNMP) untuk memantau CPU, RAM, dan trafik jaringan."
+        },
+        {
+          "judul": "Modul",
+          "isi": "Materi lebih lengkap bisa buka [modul](./xii/index.html)"
+        }
+      ],
+      "catatanTeknis": "",
+      "tabelReferensi": {
+        "judul": "Tabel Port & File Konfigurasi Utama",
+        "kolom": [
+          "Layanan",
+          "Protokol / Port Default",
+          "File Konfigurasi Utama",
+          "Perintah Cek Status"
+        ],
+        "baris": [
+          [
+            "OpenSSH Server",
+            "TCP / 22",
+            "/etc/ssh/sshd_config",
+            "sudo systemctl status ssh"
+          ],
+          [
+            "UFW Firewall",
+            "Host-based (Netfilter)",
+            "/etc/ufw/user.rules",
+            "sudo ufw status numbered"
+          ],
+          [
+            "Nginx Web Server",
+            "TCP / 80 (HTTP), 443 (HTTPS)",
+            "/etc/nginx/sites-available/",
+            "sudo nginx -t"
+          ],
+          [
+            "DNS (Bind9)",
+            "TCP & UDP / 53",
+            "/etc/bind/named.conf.local",
+            "sudo systemctl status bind9"
+          ],
+          [
+            "Samba / File Server",
+            "TCP / 445",
+            "/etc/samba/smb.conf",
+            "sudo systemctl status smbd"
+          ],
+          [
+            "MariaDB / MySQL",
+            "TCP / 3306",
+            "/etc/mysql/mariadb.conf.d/",
+            "sudo systemctl status mariadb"
+          ]
+        ]
+      }
+    },
+    "jobsheet": [
+      {
+        "langkah": 1,
+        "judul": "Update Paket & Instal OpenSSH, UFW, dan Nginx",
+        "deskripsi": "Pastikan server terhubung ke repositori lokal/internet lalu pasang ketiga paket inti.",
+        "perintah": "sudo apt update && sudo apt install -y openssh-server ufw nginx",
+        "verifikasi": "Indikator berhasil: Tidak ada pesan error saat instalasi selesai."
+      },
+      {
+        "langkah": 2,
+        "judul": "Hardening Dasar Layanan SSH",
+        "deskripsi": "Matikan login langsung sebagai root dan terapkan ulang layanan SSH.",
+        "perintah": "sudo sed -i 's/^#*PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config\nsudo sshd -t && sudo systemctl restart ssh",
+        "verifikasi": "Indikator berhasil: 'sshd -t' tanpa error dan layanan active (running)."
+      },
+      {
+        "langkah": 3,
+        "judul": "Aktifkan Kebijakan Firewall UFW",
+        "deskripsi": "Terapkan default deny incoming, lalu izinkan layanan OpenSSH dan Nginx HTTP.",
+        "perintah": "sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow OpenSSH\nsudo ufw allow 'Nginx HTTP'\nsudo ufw --force enable\nsudo ufw status verbose",
+        "verifikasi": "Indikator berhasil: Status UFW 'active' dengan ALLOW pada OpenSSH dan Nginx HTTP."
+      },
+      {
+        "langkah": 4,
+        "judul": "Uji Web Server Nginx",
+        "deskripsi": "Buat halaman uji singkat dan pastikan Nginx merespons kode status HTTP 200.",
+        "perintah": "echo \"<h1>Server Praktikum TKJ Siap</h1>\" | sudo tee /var/www/html/index.html\ncurl -I http://localhost",
+        "verifikasi": "Indikator berhasil: Output menampilkan 'HTTP/1.1 200 OK'."
+      }
+    ],
+    "kuis": [
+      {
+        "pertanyaan": "Mengapa 'sudo ufw allow OpenSSH' wajib dijalankan sebelum mengaktifkan UFW?",
+        "opsi": [
+          "Agar Nginx membaca config SSH",
+          "Agar koneksi remote SSH tidak terblokir",
+          "Agar IP menjadi statis",
+          "Menonaktifkan TCP"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Tanpa aturan allow SSH, kebijakan default deny langsung memutus akses remote."
+      },
+      {
+        "pertanyaan": "Perintah menguji sintaks konfigurasi Nginx sebelum restart adalah...",
+        "opsi": [
+          "sudo nginx -t",
+          "sudo sshd -t",
+          "sudo ufw test",
+          "sudo systemctl reload ufw"
+        ],
+        "jawaban": 0,
+        "pembahasan": "Flag '-t' menguji validitas konfigurasi Nginx."
+      },
+      {
+        "pertanyaan": "Direktori virtual host aktif Nginx pada Ubuntu/Debian adalah...",
+        "opsi": [
+          "/etc/ssh/sshd_config",
+          "/var/log/nginx/",
+          "/etc/nginx/sites-enabled/",
+          "/home/nginx/public/"
+        ],
+        "jawaban": 2,
+        "pembahasan": "File dari sites-available diaktifkan melalui symlink ke sites-enabled."
+      }
+    ],
+    "rubrik": [
+      {
+        "kriteria": "Instalasi OpenSSH, UFW, dan Nginx berhasil",
+        "bobot": "20%"
+      },
+      {
+        "kriteria": "Hardening SSH PermitRootLogin no aktif",
+        "bobot": "25%"
+      },
+      {
+        "kriteria": "UFW aktif dengan kebijakan default deny + allow SSH/HTTP",
+        "bobot": "30%"
+      },
+      {
+        "kriteria": "Web uji Nginx merespons HTTP 200 OK",
+        "bobot": "25%"
+      }
+    ]
+  }
+];
 
     const STORAGE_KEY = "asgetaravia_smk_tkj_elearning_v4";
-    const TOPICS_STORAGE_KEY = "asgetaravia_smk_tkj_topics_v4";
+    const TOPICS_STORAGE_KEY = "asgetaravia_smk_tkj_topics_v4_b_mybgq4kz";
     const ADMIN_PIN = "edu77tkj";
     const EDITOR_DRAFT_KEY = "asgetaravia_smk_tkj_editor_draft_v4";
 
@@ -2508,6 +3263,13 @@
     }
 
     function renderTabContent() {
+      // Pastikan hanya tab yang sedang aktif yang diberi penanda visual.
+      document.querySelectorAll("#tabBar .tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.tab === appState.activeTab;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
       const topic = getActiveTopic();
       const container = document.getElementById("tabContent");
 
@@ -3263,7 +4025,10 @@
       let label = prompt("Teks tautan (opsional):", "tautan");
       if (label === null) return;
 
-      let url = prompt("Alamat tautan (contoh: ./xi/index.html):", "./xi/index.html");
+      let url = prompt(
+  "Alamat tautan (contoh: ./xi/index.html atau ./xii/index.html):",
+  ""
+);
       if (url === null) return;
 
       url = url.trim();
@@ -3617,5 +4382,6 @@
       btn.setAttribute("aria-expanded", String(!nextHidden));
     };
   </script>
-</body>
-</html>
+
+
+</body></html>
