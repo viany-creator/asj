@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabClient ASJ — Modul Praktikum Siswa SMK XI TKJ (Semester 1)</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-light: #1a3a68;
+      --gold: #f5b700;
+      --gold-soft: #fff8e1;
+      --blue-soft: #eff6ff;
+      --amber-soft: #fffbeb;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 22px 16px;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.15);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .badge.gold {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    header p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .loc-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .loc-host {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    .loc-vm {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .loc-ssh {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .search-box {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 37, 68, 0.12);
+    }
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover {
+      background: var(--navy-light);
+    }
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .module-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      background: #ffffff;
+      transition: background 0.15s ease;
+    }
+    .module-header:hover {
+      background: #f8fafc;
+    }
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mod-num {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mod-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .mod-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chevron {
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+    .module-card.open .chevron {
+      transform: rotate(180deg);
+    }
+    .module-body {
+      display: none;
+      padding: 0 20px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .module-card.open .module-body {
+      display: block;
+    }
+    .section {
+      margin-top: 18px;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 15px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .analogy-box {
+      background: var(--blue-soft);
+      border-left: 4px solid #2563eb;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.91rem;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+    .info-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+    }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .prep-item {
+      background: var(--gold-soft);
+      border: 1px solid #fde68a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .prep-item strong {
+      display: block;
+      color: #92400e;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    ol.steps, ul.bullets {
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+    ol.steps li, ul.bullets li {
+      margin-bottom: 7px;
+    }
+    .cmd-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      position: relative;
+      border: 1px solid #1e293b;
+    }
+    .cmd-meta {
+      margin-bottom: 6px;
+    }
+    .cmd-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .cmd-code {
+      font-family: "Fira Code", "Cascadia Code", Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      word-break: break-all;
+      flex: 1;
+    }
+    .copy-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .copy-btn.copied {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .cmd-desc {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #334155;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .tips-box {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f59e0b;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: #78350f;
+      margin-top: 12px;
+    }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .rubric-table th, .rubric-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .rubric-table th {
+      background: var(--navy);
+      color: #fff;
+    }
+    .rubric-table td.score {
+      font-weight: 700;
+      color: var(--navy);
+      width: 90px;
+      text-align: center;
+    }
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .challenge-basic {
+      background: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .challenge-adv {
+      background: #fef2f2;
+      border-left: 4px solid var(--red);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .success-box {
+      background: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.18rem; }
+      .module-header { padding: 14px; }
+      .module-body { padding: 0 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="badge-row">
+        <span class="badge gold">LabClient ASJ • Edisi Siswa SMK</span>
+        <span class="badge">Kelas XI TKJ / TJKT (Fase F)</span>
+        <span class="badge">Semester 1 (Modul 1–12)</span>
+        <span class="badge">Debian 12 CLI • Host-Only</span>
+      </div>
+      <h1>Modul Praktikum Administrasi Sistem Jaringan</h1>
+      <p>Acuan CP: Keputusan Kepala BSKAP Nomor 046/H/KR/2025 — Dilengkapi Analogi, Label Lokasi Eksekusi &amp; Tips Anti-Error</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="legend-bar">
+      <strong>Petunjuk Lokasi Mengetik:</strong>
+      <span><span class="loc-tag loc-host">PC HOST</span> Dikerjakan di Komputer Lab / VirtualBox / LabClient</span>
+      <span><span class="loc-tag loc-vm">KONSOL VM</span> Dikerjakan di Layar Hitam VM Debian</span>
+      <span><span class="loc-tag loc-ssh">TERMINAL SSH</span> Dikerjakan lewat Remote SSH dari LabClient</span>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari modul, perintah Linux (misal: chmod, ip a, ssh, apt, snapshot)..." />
+      <button class="btn btn-navy" onclick="toggleAll(true)">Buka Semua Modul</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Tutup Semua</button>
+    </div>
+
+    <div id="moduleList"></div>
+
+    <footer>
+      Portal Modul Praktikum Offline • LabClient ASJ • Disesuaikan untuk Pembelajaran Siswa SMK TKJ/TJKT
+    </footer>
+  </div>
+
+  <script>
+    const DATA_ASJ = {"meta": {"aplikasi": "LabClient ASJ", "kelas": "XI TKJ / TJKT (Fase F)", "semester": 1, "tema": "Dasar Sistem Operasi Jaringan dan Administrasi Linux (Edisi Ramah Siswa SMK)", "standar_os": "Debian 12 (Bookworm) CLI", "mode_jaringan": "VirtualBox Host-Only Adapter (192.168.56.0/24)", "acuan_cp": "Keputusan Kepala BSKAP Nomor 046/H/KR/2025"}, "modul": [{"nomor": 1, "judul": "Pengenalan Server dan Client", "tujuan_pembelajaran": "Menjelaskan fungsi sistem operasi jaringan serta membedakan peran PC Host (Client) dan VM Debian (Server) pada jalur Host-Only.", "analogi_singkat": "Bayangkan kantin sekolah: Ibu kantin yang menyiapkan makanan dan melayani banyak siswa adalah 'Server', sedangkan siswa yang datang memesan makanan adalah 'Client'. Agar ibu kantin bisa melayani puluhan siswa sekaligus tanpa kewalahan, ia butuh sistem kerja yang rapi—itulah Sistem Operasi Jaringan (Debian Server).", "materi_singkat": "Dalam jaringan komputer, Server bertugas menyediakan layanan (seperti website, pembagian IP otomatis, atau penyimpanan file) secara terus-menerus, sedangkan Client bertugas mengakses layanan tersebut. Debian Linux dipilih sebagai sistem operasi server karena ringan (berjalan dalam mode teks/CLI tanpa tampilan grafis yang memakan RAM), stabil dinyalakan berhari-hari, serta aman digunakan oleh banyak pengguna sekaligus.", "persiapan_praktik": {"kondisi_vm": "Aplikasi LabClient ASJ terbuka di PC Host; VirtualBox terpasang (VM belum wajib dinyalakan).", "jaringan": "VirtualBox Host-Only Ethernet Adapter tersedia di PC Host.", "paket_diperlukan": "Tidak ada (observasi arsitektur LabClient & VirtualBox)."}, "langkah_kerja": ["[PC HOST] Buka aplikasi LabClient ASJ pada komputer lab Anda dan amati tombol kendali utamanya (Refresh VM, Start VM, Deteksi IP, SSH Debian).", "[PC HOST] Buka Oracle VM VirtualBox Manager, lalu catat daftar mesin virtual (VM) yang muncul.", "[PC HOST] Periksa spesifikasi RAM dan hard disk PC fisik Anda (melalui Task Manager / System Info), lalu bandingkan dengan alokasi RAM VM di VirtualBox.", "[PC HOST] Amati alur kerja LabClient: PC Windows/Linux Anda berperan sebagai Client/pengendali, sedangkan VM Debian di dalam VirtualBox berperan sebagai Server.", "[PC HOST] Catat perbedaan antara menggunakan komputer Windows sehari-hari dengan mengelola server berbasis teks."], "terminal_ssh": [{"lokasi": "PC HOST", "perintah": "# Modul 1 fokus pada pengenalan arsitektur LabClient & VirtualBox (belum mengetik perintah Linux)", "penjelasan": "Pastikan Anda sudah memahami posisi PC Host (Client) dan VM Debian (Server) sebelum mulai membuat mesin virtual di Modul 2."}], "tips_anti_error": "Jangan keliru menganggap VirtualBox sebagai sistem operasi. VirtualBox hanyalah 'wadah/komputer virtual', sedangkan Debian di dalamnya adalah sistem operasi servernya.", "pengujian": {"indikator_berhasil": ["Siswa dapat menyebutkan minimal 3 alasan server menggunakan tampilan teks (CLI) dibanding tampilan grafis (GUI).", "Siswa dapat menjelaskan peran PC Host sebagai Client dan VM Debian sebagai Server pada topologi Host-Only."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa komputer server di ruang data center umumnya tidak memakai tampilan grafis seperti Windows 10/11?", "Apa keuntungan mempraktikkan server menggunakan VM Host-Only dibanding langsung memakai jaringan LAN sekolah?"], "tantangan_dasar": "Gambarkan skema sederhana hubungan antara PC Host (192.168.56.1) dan VM Debian (192.168.56.10) melewati Host-Only Adapter.", "tantangan_pengayaan": "Bandingkan spesifikasi minimal hardware Debian 12 CLI dengan Windows 11 dalam bentuk tabel 3 baris (RAM, Storage, Antarmuka).", "rubrik_penilaian": {"pemahaman_peran_server_client": 40, "identifikasi_spesifikasi_host_vs_vm": 30, "kelengkapan_skema_topologi": 30}}, "laporan_praktikum": {"format_isian": ["Identitas PC Lab & Spesifikasi RAM/CPU Host", "Tabel Perbandingan OS Desktop vs OS Server", "Skema Jalur Komunikasi Host-Only"]}}, {"nomor": 2, "judul": "VirtualBox dan Debian", "tujuan_pembelajaran": "Membuat dan mengatur mesin virtual (VM) Debian 12 dengan jaringan Host-Only Adapter hingga terdeteksi oleh aplikasi LabClient.", "analogi_singkat": "Membuat VM di VirtualBox sama seperti merakit PC baru secara virtual: kita menentukan besarnya RAM, kapasitas hard disk, memasukkan keping DVD installer (file ISO), lalu mencolokkan kabel LAN virtual ke jalur khusus Host-Only.", "materi_singkat": "VirtualBox memungkinkan satu PC lab menjalankan komputer server virtual (Guest) secara terisolasi. Mode jaringan 'Host-Only Adapter' menciptakan jaringan privat khusus antara PC Host dan VM Debian saja, sehingga percobaan jaringan siswa tidak akan bentrok dengan IP komputer teman sebangku maupun jaringan internet sekolah.", "persiapan_praktik": {"kondisi_vm": "VirtualBox terinstal; file ISO Debian 12 (DVD-1) tersimpan di folder D:\\ISO atau folder yang ditentukan guru.", "jaringan": "VirtualBox Host-Only Ethernet Adapter aktif (cek di File -> Tools -> Network Manager).", "paket_diperlukan": "Oracle VM VirtualBox & file ISO Debian 12 amd64."}, "langkah_kerja": ["[PC HOST] Buka VirtualBox, klik menu File -> Tools -> Network Manager, pastikan 'VirtualBox Host-Only Ethernet Adapter' memiliki alamat IPv4 (misal 192.168.56.1).", "[PC HOST] Klik tombol 'New' (Baru) untuk membuat VM dengan nama 'Debian12-ASJ-[NamaAnda]'.", "[PC HOST] Arahkan ISO Image ke file ISO Debian 12, lalu WAJIB centang 'Skip Unattended Installation' agar instalasi berjalan manual.", "[PC HOST] Atur Hardware: Base Memory (RAM) = 2048 MB (atau 1024 MB jika RAM PC Host 4 GB) dan Processor = 1 atau 2 CPU.", "[PC HOST] Atur Virtual Hard Disk sebesar 20 GB dengan opsi 'Dynamically Allocated' (ukuran file hard disk bertambah bertahap sesuai pemakaian).", "[PC HOST] Klik Settings -> Network -> Adapter 1: pastikan 'Enable Network Adapter' tercentang dan Attached to dipilih 'Host-only Adapter'.", "[PC HOST] Buka LabClient ASJ dan klik 'Refresh VM' untuk memastikan VM baru Anda sudah terbaca."], "terminal_ssh": [{"lokasi": "PC HOST", "perintah": "VBoxManage list vms", "penjelasan": "(Opsional via CMD/PowerShell PC Host) Mengecek apakah nama VM Debian Anda sudah terdaftar resmi di VirtualBox."}, {"lokasi": "PC HOST", "perintah": "VBoxManage list hostonlyifs", "penjelasan": "(Opsional via CMD/PowerShell PC Host) Menampilkan alamat IP adapter Host-Only di PC Host (umumnya 192.168.56.1)."}], "tips_anti_error": "Jika lupa mencentang 'Skip Unattended Installation', VirtualBox akan menginstal Debian secara otomatis tanpa memberi kesempatan Anda mengatur partisi dan paket. Jika terlanjur, hapus VM dan ulangi langkah pembuatan VM.", "pengujian": {"indikator_berhasil": ["Nama VM Debian muncul pada daftar VirtualBox dan terdeteksi saat menekan 'Refresh VM' di LabClient.", "Bagian Network Adapter 1 terpasang pada mode 'Host-only Adapter'."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Apa keuntungan memilih tipe hard disk virtual 'Dynamically Allocated' pada komputer lab sekolah?", "Mengapa kita wajib memilih mode 'Host-only Adapter' dan bukan 'Bridged Adapter' untuk praktikum ini?"], "tantangan_dasar": "Buat VM Debian 12 sesuai standar lab dan tampilkan statusnya di aplikasi LabClient.", "tantangan_pengayaan": "Cek melalui Command Prompt PC Host berapa IPv4 Address milik 'VirtualBox Host-Only Network' menggunakan perintah 'ipconfig'.", "rubrik_penilaian": {"ketepatan_setting_ram_dan_disk": 35, "konfigurasi_host_only_adapter": 40, "deteksi_vm_pada_labclient": 25}}, "laporan_praktikum": {"format_isian": ["Nama VM & Alokasi Hardware (RAM, CPU, Disk)", "Alamat IP Host-Only Adapter pada PC Host", "Status Deteksi VM di LabClient"]}}, {"nomor": 3, "judul": "Instalasi Debian Server", "tujuan_pembelajaran": "Menginstal sistem operasi Debian 12 mode teks (CLI) beserta paket SSH Server sesuai urutan prosedur.", "analogi_singkat": "Menginstal Debian Server mirip menyiapkan dapur restoran: kita hanya memasang kompor dan peralatan masak inti (CLI + SSH Server), tanpa memasang sofa ruang tamu atau TV (Desktop GUI) supaya dapur luas dan kerja koki super cepat.", "materi_singkat": "Instalasi Debian Server dilakukan dalam mode teks menggunakan keyboard (tombol panah, Tab, Spasi untuk memilih, dan Enter untuk lanjut). Karena VM berada pada jaringan Host-Only tanpa internet, pengaturan jaringan dilewati dulu saat instalasi dan akan diatur statis di Modul 10. Pada tahap akhir (Software Selection), kita cukup memasang 'SSH server' dan 'standard system utilities'.", "persiapan_praktik": {"kondisi_vm": "VM Debian12-ASJ dari Modul 2 siap dijalankan; ISO Debian 12 DVD-1 terpasang.", "jaringan": "Host-Only Adapter (pilih 'Do not configure the network at this time' saat instalasi).", "paket_diperlukan": "ISO Debian 12 DVD-1 (memuat paket SSH Server secara offline)."}, "langkah_kerja": ["[PC HOST] Klik tombol 'Start VM' pada LabClient (atau Start di VirtualBox) untuk memulai booting installer Debian.", "[KONSOL VM] Pilih menu 'Install' (bukan Graphical Install) lalu tekan Enter.", "[KONSOL VM] Pilih Language: English -> Location: other -> Asia -> Indonesia -> Locale: en_US.UTF-8 -> Keymap: American English.", "[KONSOL VM] Saat muncul gagal DHCP (karena mode Host-Only), tekan Enter pada 'Continue', lalu pilih 'Do not configure the network at this time'.", "[KONSOL VM] Isi Hostname: 'debian-asj', Root password: 'root123' (ketik ulang untuk konfirmasi), Full name user: 'Siswa TKJ', Username: 'siswa', Password user: 'siswa123'.", "[KONSOL VM] Pada Partition disks: pilih 'Guided - use entire disk' -> pilih hard disk VBOX -> 'All files in one partition' -> 'Finish partitioning' -> pilih 'Yes'.", "[KONSOL VM] Saat ditanya 'Scan extra installation media?' atau 'Use a network mirror?', pilih 'No' pada keduanya.", "[KONSOL VM] Pada Software selection (PENTING): arahkan kursor ke 'Debian desktop environment' dan 'GNOME', tekan SPASI hingga tanda bintang (*) hilang. Pastikan tanda (*) HANYA ada pada 'SSH server' dan 'standard system utilities', lalu tekan Enter.", "[KONSOL VM] Pilih 'Yes' untuk memasang GRUB boot loader pada '/dev/sda', lalu 'Continue' untuk restart ke sistem baru."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "uname -a", "penjelasan": "Dijalankan setelah login pertama kali untuk mengecek versi kernel Linux Debian yang berhasil terpasang."}, {"lokasi": "KONSOL VM", "perintah": "cat /etc/debian_version", "penjelasan": "Menampilkan nomor versi Debian 12 yang terinstal."}], "tips_anti_error": "Saat mengetik password di Linux, layar memang TIDAK menampilkan bintang (*) atau titik. Tetap ketik password dengan teliti lalu tekan Enter. Setelah instalasi selesai dan berhasil login, segera buat SNAPSHOT di VirtualBox (Machine -> Take Snapshot) bernama 'Fresh-Install' sebagai titik aman!", "pengujian": {"indikator_berhasil": ["Layar hitam konsol menampilkan prompt 'debian-asj login:'.", "Bisa login dengan user 'siswa' (password 'siswa123') dan 'root' (password 'root123').", "Tidak muncul tampilan desktop grafis."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa saat mengetik password di terminal Linux tidak muncul tanda bintang (*) seperti di Windows?", "Apa fungsi utama GRUB boot loader yang dipasang di akhir proses instalasi?"], "tantangan_dasar": "Selesaikan instalasi Debian 12 CLI hingga tampil prompt login dan ambil 1 Snapshot 'Fresh-Install' di VirtualBox.", "tantangan_pengayaan": "Cek ukuran penggunaan hard disk hasil instalasi CLI murni menggunakan perintah 'df -h /' setelah login.", "rubrik_penilaian": {"ketepatan_partisi_dan_akun": 30, "seleksi_paket_cli_tanpa_gui": 40, "keberhasilan_login_dan_snapshot": 30}}, "laporan_praktikum": {"format_isian": ["Catatan Hostname, Username, dan Password Lab", "Output perintah uname -a dan cat /etc/debian_version", "Bukti pembuatan Snapshot 'Fresh-Install'"]}}, {"nomor": 4, "judul": "Terminal dan Perintah Linux", "tujuan_pembelajaran": "Mengoperasikan terminal Linux untuk navigasi direktori, membedakan hak akses user ($) dan root (#), serta mengecek kondisi hardware server.", "analogi_singkat": "Simbol '$' di terminal ibarat kartu tamu sekolah (hanya boleh masuk ruang kelas dan perpus), sedangkan simbol '#' ibarat kunci master kepala sekolah/teknisi (bisa membuka semua ruang termasuk ruang server dan mengubah pengaturan utama).", "materi_singkat": "Terminal Linux (Bash) menjalankan perintah dengan format 'perintah -opsi target'. Penting diperhatikan: Linux bersifat case-sensitive (huruf besar dan kecil dianggap berbeda, misalnya 'Desktop' berbeda dengan 'desktop'). Semua folder di Linux berinduk pada satu titik puncak bernama root directory ('/').", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 menyala pada layar konsol hitam.", "jaringan": "Host-Only Adapter.", "paket_diperlukan": "Bawaan sistem Debian."}, "langkah_kerja": ["[KONSOL VM] Login menggunakan akun user biasa: username 'siswa', password 'siswa123'. Amati simbol '$' di ujung baris perintah.", "[KONSOL VM] Ketik 'whoami' untuk melihat nama akun aktif dan 'pwd' untuk melihat posisi folder saat ini (/home/siswa).", "[KONSOL VM] Ketik 'su -' lalu masukkan password root ('root123') untuk naik ke hak akses administrator. Amati simbol berubah menjadi '#'.", "[KONSOL VM] Jalankan 'free -h' untuk melihat pemakaian RAM dan 'df -h' untuk melihat sisa kapasitas hard disk.", "[KONSOL VM] Lihat isi folder utama sistem dengan 'ls -l /', lalu baca panduan perintah dengan 'ls --help'.", "[KONSOL VM] Ketik 'exit' untuk keluar dari akun root dan kembali menjadi user biasa ($)."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "whoami && pwd", "penjelasan": "Menampilkan nama user yang sedang login sekaligus lokasi direktori kerja saat ini."}, {"lokasi": "KONSOL VM", "perintah": "su -", "penjelasan": "Berpindah dari user biasa ($) menjadi superuser/root (#). Jangan lupa tanda hubung '-'."}, {"lokasi": "KONSOL VM", "perintah": "free -h && df -h", "penjelasan": "Mengecek sisa kapasitas RAM (free) dan sisa penyimpanan hard disk (df) dalam satuan MB/GB (-h)."}, {"lokasi": "KONSOL VM", "perintah": "ls -la /", "penjelasan": "Menampilkan seluruh folder dan file di direktori akar (/) beserta detail hak akses dan ukurannya."}, {"lokasi": "KONSOL VM", "perintah": "clear", "penjelasan": "Membersihkan tampilan layar terminal yang penuh agar kembali rapi."}], "tips_anti_error": "Gunakan tombol TAB pada keyboard untuk melengkapi nama perintah atau nama folder secara otomatis (Auto-Complete). Jika salah ketik perintah atau terminal macet, tekan Ctrl+C untuk membatalkan.", "pengujian": {"indikator_berhasil": ["Siswa dapat berpindah dari prompt '$' ke '#' dan kembali ke '$' menggunakan 'exit'.", "Siswa mampu membaca total RAM dan sisa penyimpanan disk Debian melalui CLI."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Apa arti perbedaan simbol '$' dan '#' pada baris perintah terminal Linux?", "Jelaskan secara singkat fungsi folder '/etc' dan '/home' pada Debian!"], "tantangan_dasar": "Login sebagai root, cek sisa RAM dan sisa hard disk, lalu kembalilah ke akun user biasa 'siswa'.", "tantangan_pengayaan": "Gunakan perintah 'uptime -p' dan 'lscpu | grep \"Model name\"' untuk mengetahui berapa lama server menyala dan jenis prosesor virtualnya.", "rubrik_penilaian": {"penguasaan_perpindahan_user_root": 35, "pembacaan_informasi_ram_dan_disk": 35, "pemahaman_direktori_dasar": 30}}, "laporan_praktikum": {"format_isian": ["Hasil pembacaan kapasitas RAM (free -h) dan Hard Disk (df -h)", "Daftar 5 folder utama di dalam '/' beserta fungsinya", "Catatan penggunaan tombol pintas terminal (Tab, Ctrl+C, clear)"]}}, {"nomor": 5, "judul": "Manajemen File dan Direktori", "tujuan_pembelajaran": "Membuat, mengedit isi file teks dengan nano, menyalin, memindahkan, mencari teks, dan menghapus file/folder di Linux.", "analogi_singkat": "Di Windows kita klik kanan -> New Folder, Copy, Paste, dan mengedit pakai Notepad. Di Linux Server semua itu dilakukan lewat perintah singkat (mkdir, cp, mv, rm) dan mengedit teks memakai aplikasi 'nano'.", "materi_singkat": "Hampir semua pengaturan server Linux (IP, Web, DNS, DHCP) berupa file teks di folder '/etc'. Sebelum berani mengedit pengaturan server asli, siswa wajib mahir membuat folder, menyalin file sebagai cadangan (.bak), serta mengedit dan menyimpan teks menggunakan editor 'nano'.", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif, login sebagai user 'siswa'.", "jaringan": "Host-Only Adapter.", "paket_diperlukan": "Bawaan sistem (nano, grep)."}, "langkah_kerja": ["[KONSOL VM] Pastikan berada di folder home Anda dengan mengetik 'cd ~'.", "[KONSOL VM] Buat folder 'latihan_asj' beserta dua subfolder 'config' dan 'backup' menggunakan 'mkdir -p'.", "[KONSOL VM] Buat dan buka file baru 'profil_server.txt' menggunakan perintah 'nano ~/latihan_asj/config/profil_server.txt'.", "[KONSOL VM] Ketik nama Anda, kelas, dan nama server di dalam nano. Simpan dengan menekan Ctrl+O lalu Enter, dan keluar dengan Ctrl+X.", "[KONSOL VM] Baca isi file menggunakan 'cat', lalu salin ke folder backup menggunakan 'cp'.", "[KONSOL VM] Ganti nama file salinan menggunakan 'mv', lalu uji penghapusan file cadangan menggunakan 'rm'."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "mkdir -p ~/latihan_asj/{config,backup}", "penjelasan": "Membuat folder induk latihan_asj sekaligus subfolder config dan backup dalam satu perintah."}, {"lokasi": "KONSOL VM", "perintah": "nano ~/latihan_asj/config/profil_server.txt", "penjelasan": "Membuka editor teks nano untuk menulis dan mengedit isi file profil_server.txt."}, {"lokasi": "KONSOL VM", "perintah": "cat ~/latihan_asj/config/profil_server.txt", "penjelasan": "Menampilkan seluruh isi file profil_server.txt langsung ke layar terminal."}, {"lokasi": "KONSOL VM", "perintah": "cp ~/latihan_asj/config/profil_server.txt ~/latihan_asj/backup/profil_server.bak", "penjelasan": "Membuat salinan cadangan (.bak) ke dalam folder backup."}, {"lokasi": "KONSOL VM", "perintah": "mv ~/latihan_asj/backup/profil_server.bak ~/latihan_asj/backup/cadangan_lama.txt", "penjelasan": "Mengubah nama (rename) file di folder backup."}, {"lokasi": "KONSOL VM", "perintah": "rm -i ~/latihan_asj/backup/cadangan_lama.txt", "penjelasan": "Menghapus file dengan pertanyaan konfirmasi (y/n) agar tidak salah hapus."}], "tips_anti_error": "Di dalam editor 'nano', tanda '^O' artinya tekan tombol Ctrl + huruf O, dan '^X' artinya Ctrl + huruf X. Jangan gunakan mouse untuk memindahkan kursor di nano; gunakan tombol panah pada keyboard.", "pengujian": {"indikator_berhasil": ["Perintah 'ls -R ~/latihan_asj' menampilkan struktur folder config dan backup dengan benar.", "File 'profil_server.txt' berisi data siswa dan dapat dibaca dengan perintah 'cat'."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Sebutkan kombinasi tombol keyboard untuk menyimpan (Write Out) dan keluar (Exit) pada editor nano!", "Mengapa sebelum mengedit file konfigurasi server kita wajib menyalinnya dulu dengan perintah 'cp'?"], "tantangan_dasar": "Buat folder '~/latihan_asj/config', isi file 'profil_server.txt' dengan biodata Anda via nano, dan tampilkan isinya.", "tantangan_pengayaan": "Salin file '/etc/os-release' ke folder '~/latihan_asj/config/', lalu saring baris yang berisi kata 'PRETTY_NAME' menggunakan perintah 'grep'.", "rubrik_penilaian": {"pembuatan_struktur_folder": 30, "penggunaan_editor_nano_dan_cat": 40, "operasi_cp_mv_dan_rm": 30}}, "laporan_praktikum": {"format_isian": ["Output struktur folder (ls -R ~/latihan_asj)", "Isi file profil_server.txt", "Hasil penyaringan teks dengan grep"]}}, {"nomor": 6, "judul": "User dan Group", "tujuan_pembelajaran": "Membuat akun pengguna (user) baru, membuat grup kerja (group), serta mengelompokkan user ke dalam grup yang sesuai.", "analogi_singkat": "Dalam satu sekolah ada grup 'Guru' dan grup 'Siswa'. Daripada mengatur izin akses ruang lab satu per satu untuk 32 anak, lebih praktis kita masukkan 32 akun anak ke dalam satu grup 'Kelas_XI_TKJ'. Itulah fungsi User dan Group di Linux.", "materi_singkat": "Server Linux dirancang untuk dipakai banyak orang (multi-user). Setiap pengguna punya akun sendiri (disimpan di '/etc/passwd') dan dapat dimasukkan ke satu atau lebih grup (disimpan di '/etc/group'). Dengan pembagian user dan group, administrator tidak perlu membagikan password 'root' kepada semua teknisi.", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif, wajib masuk ke akses root ('su -').", "jaringan": "Host-Only Adapter.", "paket_diperlukan": "Bawaan sistem (adduser, passwd)."}, "langkah_kerja": ["[KONSOL VM] Pastikan Anda sudah masuk sebagai root (prompt '#') menggunakan perintah 'su -'.", "[KONSOL VM] Buat dua grup baru bernama 'tim_jaringan' dan 'tim_web' dengan perintah 'groupadd'.", "[KONSOL VM] Buat akun user baru bernama 'andi' dan 'budi' menggunakan perintah 'adduser'. Isi password (misal '123456') dan tekan Enter pada isian biodata tambahan.", "[KONSOL VM] Masukkan user 'andi' ke grup 'tim_jaringan' dan user 'budi' ke grup 'tim_web' menggunakan 'usermod -aG'.", "[KONSOL VM] Periksa hasil pengelompokan user dengan perintah 'id andi' dan 'id budi'.", "[KONSOL VM] Latih cara menghapus akun uji coba dengan membuat user 'tamu' lalu menghapusnya dengan 'deluser --remove-home tamu'."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "groupadd tim_jaringan && groupadd tim_web", "penjelasan": "Membuat dua grup kerja baru pada sistem Debian."}, {"lokasi": "KONSOL VM", "perintah": "adduser andi", "penjelasan": "Membuat akun user 'andi' sekaligus otomatis membuatkan folder pribadinya di /home/andi."}, {"lokasi": "KONSOL VM", "perintah": "usermod -aG tim_jaringan andi", "penjelasan": "Menambahkan user 'andi' ke grup sekunder (-aG) tim_jaringan."}, {"lokasi": "KONSOL VM", "perintah": "id andi", "penjelasan": "Mengecek nomor identitas (UID/GID) serta daftar grup yang diikuti oleh user 'andi'."}, {"lokasi": "KONSOL VM", "perintah": "adduser --disabled-password --gecos \"\" tamu && deluser --remove-home tamu", "penjelasan": "Membuat akun 'tamu' lalu menghapusnya beserta seluruh folder /home/tamu."}], "tips_anti_error": "Gunakan 'adduser' (bukan 'useradd') saat membuat user baru di Debian karena 'adduser' otomatis membuatkan folder /home/namauser dan meminta password secara interaktif.", "pengujian": {"indikator_berhasil": ["Perintah 'id andi' menampilkan grup 'tim_jaringan' di daftar groups.", "Folder '/home/andi' dan '/home/budi' muncul saat dicek dengan 'ls /home'."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa saat memasukkan user ke grup tambahan kita harus memakai opsi '-aG' (bukan '-G' saja)?", "Di file sistem mana daftar nama akun pengguna dan daftar grup disimpan pada Debian?"], "tantangan_dasar": "Buat grup 'teknisi_tkj', buat user 'operator1', masukkan ke grup tersebut, dan tampilkan bukti dengan perintah 'id operator1'.", "tantangan_pengayaan": "Ubah password user 'andi' menggunakan perintah 'passwd andi', lalu uji login ke akun 'andi' memakai perintah 'su - andi'.", "rubrik_penilaian": {"pembuatan_user_dan_group": 35, "ketepatan_perintah_usermod": 35, "verifikasi_id_dan_direktori_home": 30}}, "laporan_praktikum": {"format_isian": ["Output perintah id andi dan id budi", "Output perintah ls -l /home", "Catatan hasil uji login user baru"]}}, {"nomor": 7, "judul": "Permission dan Ownership", "tujuan_pembelajaran": "Mengatur hak akses (rwx) dan kepemilikan file/folder agar data server terlindungi dari pengguna yang tidak berhak.", "analogi_singkat": "Hak akses Linux seperti brankas jurusan: hanya Ketua Jurusan (Owner) dan Guru TKJ (Group) yang punya kunci untuk membuka dan mengisi berkas di dalamnya, sementara siswa jurusan lain (Others) tidak diizinkan membuka brankas tersebut.", "materi_singkat": "Setiap file/folder memiliki 3 pemilik: User/Owner (u), Group (g), dan Others (o), dengan 3 izin: Read (r = 4), Write (w = 2), dan Execute (x = 1). Kode angka '770' artinya Owner boleh rwx (4+2+1=7), Group boleh rwx (7), dan Others tidak boleh apa-apa (0). Pengaturan dilakukan memakai 'chown' (ubah pemilik) dan 'chmod' (ubah izin).", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif sebagai root; akun 'andi', 'budi', dan grup 'tim_jaringan' dari Modul 6 tersedia.", "jaringan": "Host-Only Adapter.", "paket_diperlukan": "Bawaan sistem (coreutils)."}, "langkah_kerja": ["[KONSOL VM] Sebagai root, buat folder kerja bersama '/srv/berkas_jaringan' dan isi dengan file 'rahasia.txt'.", "[KONSOL VM] Ubah pemilik folder dan isinya menjadi milik 'andi' dan grup 'tim_jaringan' dengan perintah 'chown -R andi:tim_jaringan /srv/berkas_jaringan'.", "[KONSOL VM] Kunci hak akses folder menjadi '770' (hanya andi dan anggota tim_jaringan yang boleh masuk) menggunakan 'chmod 770'.", "[KONSOL VM] Atur hak akses file 'rahasia.txt' menjadi '640' (andi bisa baca/tulis, tim_jaringan hanya bisa baca, orang lain ditolak).", "[KONSOL VM] Uji keamanan: coba buka file tersebut menggunakan akun 'budi' (yang bukan tim_jaringan). Pastikan muncul pesan 'Permission denied'.", "[KONSOL VM] Uji akses sah: coba buka dan isi file tersebut menggunakan akun 'andi'. Pastikan berhasil."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "mkdir -p /srv/berkas_jaringan && echo \"Data Rahasia Jaringan\" > /srv/berkas_jaringan/rahasia.txt", "penjelasan": "Membuat folder bersama dan langsung mengisi file rahasia.txt dengan satu baris teks."}, {"lokasi": "KONSOL VM", "perintah": "chown -R andi:tim_jaringan /srv/berkas_jaringan", "penjelasan": "Mengubah pemilik menjadi user 'andi' dan grup menjadi 'tim_jaringan' untuk folder beserta isinya (-R)."}, {"lokasi": "KONSOL VM", "perintah": "chmod 770 /srv/berkas_jaringan && chmod 640 /srv/berkas_jaringan/rahasia.txt", "penjelasan": "Mengatur hak akses folder menjadi rwxrwx--- (770) dan file menjadi rw-r----- (640)."}, {"lokasi": "KONSOL VM", "perintah": "ls -ld /srv/berkas_jaringan && ls -l /srv/berkas_jaringan/rahasia.txt", "penjelasan": "Mengecek apakah kolom izin dan pemilik sudah sesuai."}, {"lokasi": "KONSOL VM", "perintah": "su - budi -c \"cat /srv/berkas_jaringan/rahasia.txt\"", "penjelasan": "Menguji akses sebagai user 'budi' (harus ditolak / Permission denied)."}, {"lokasi": "KONSOL VM", "perintah": "su - andi -c \"cat /srv/berkas_jaringan/rahasia.txt\"", "penjelasan": "Menguji akses sebagai user 'andi' (harus berhasil menampilkan isi teks)."}], "tips_anti_error": "Hafalkan 3 kombinasi angka paling sering dipakai di server: '755' (untuk folder publik & program/script), '644' (untuk file web HTML/gambar biasa), dan '600' atau '640' (untuk file konfigurasi rahasia).", "pengujian": {"indikator_berhasil": ["Perintah 'ls -ld /srv/berkas_jaringan' menampilkan 'drwxrwx--- 2 andi tim_jaringan'.", "Akses oleh 'budi' ditolak (Permission denied) dan akses oleh 'andi' berhasil."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Hitunglah nilai angka oktal dari hak akses simbolik 'rwxr-xr--'!", "Mengapa file konfigurasi yang menyimpan password database tidak boleh diberi hak akses 777?"], "tantangan_dasar": "Terapkan chown dan chmod 770/640 pada '/srv/berkas_jaringan' dan buktikan pengujian lintas user (andi vs budi).", "tantangan_pengayaan": "Buat file script '/usr/local/bin/info_lab.sh' berisi 'hostname && date', lalu ubah izinnya menjadi '755' agar bisa dijalankan oleh user biasa.", "rubrik_penilaian": {"ketepatan_perintah_chown": 30, "ketepatan_kode_chmod": 40, "pembuktian_pengujian_keamanan": 30}}, "laporan_praktikum": {"format_isian": ["Output ls -ld dan ls -l hasil konfigurasi", "Bukti pesan Permission denied saat diakses user 'budi'", "Tabel konversi angka oktal ke simbol rwx"]}}, {"nomor": 8, "judul": "APT dan Instalasi Paket", "tujuan_pembelajaran": "Mengatur repositori lokal dari ISO Debian 12 serta memasang dan menghapus paket aplikasi menggunakan APT.", "analogi_singkat": "APT di Debian mirip Play Store di Android. Bedanya, karena VM kita sedang tidak tersambung internet (mode Host-Only), kita mengarahkan 'Play Store'-nya agar mengambil aplikasi langsung dari keping DVD ISO Debian 12.", "materi_singkat": "Perangkat lunak di Debian dikemas dalam file '.deb' dan dikelola menggunakan perintah 'apt'. Alamat sumber paket (repositori) tertulis di '/etc/apt/sources.list'. Pada lingkungan lab offline/Host-Only, baris repositori internet dinonaktifkan sementara dan diganti menggunakan media ISO DVD-1 Debian lewat perintah 'apt-cdrom add'.", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif sebagai root. Pastikan ISO Debian 12 DVD-1 terpasang di drive optik virtual VM.", "jaringan": "Host-Only Adapter (mode offline/lokal).", "paket_diperlukan": "File ISO Debian 12 DVD-1 ter-mount di VirtualBox."}, "langkah_kerja": ["[PC HOST] Pada jendela VM VirtualBox, klik menu Devices -> Optical Drives -> pastikan file ISO Debian 12 DVD-1 tercentang.", "[KONSOL VM] Sebagai root, cadangkan daftar repositori: 'cp /etc/apt/sources.list /etc/apt/sources.list.bak'.", "[KONSOL VM] Buka '/etc/apt/sources.list' dengan nano, beri tanda pagar (#) di depan baris yang diawali 'deb http://...' agar tidak error mencari internet, lalu simpan.", "[KONSOL VM] Daftarkan ISO DVD Debian sebagai sumber paket dengan menjalankan perintah 'apt-cdrom add'.", "[KONSOL VM] Perbarui daftar indeks paket dengan 'apt update'.", "[KONSOL VM] Pasang paket utilitas jaringan 'net-tools' dan 'tree' menggunakan 'apt install -y net-tools tree'."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "cp /etc/apt/sources.list /etc/apt/sources.list.bak", "penjelasan": "Mencadangkan file konfigurasi repositori sebelum diubah."}, {"lokasi": "KONSOL VM", "perintah": "apt-cdrom add", "penjelasan": "Memindai ISO Debian 12 DVD-1 di virtual CD-ROM dan menambahkannya ke sources.list."}, {"lokasi": "KONSOL VM", "perintah": "apt update", "penjelasan": "Memperbarui katalog daftar aplikasi yang tersedia dari sumber paket lokal."}, {"lokasi": "KONSOL VM", "perintah": "apt install -y net-tools tree", "penjelasan": "Menginstal paket net-tools (berisi ifconfig/netstat) dan tree secara otomatis (-y)."}, {"lokasi": "KONSOL VM", "perintah": "tree /home/siswa", "penjelasan": "Menguji hasil instalasi paket 'tree' dengan menampilkan struktur folder siswa."}], "tips_anti_error": "Jika muncul pesan 'Please insert a Disc in the drive' saat menjalankan 'apt-cdrom add', cek kembali menu Devices -> Optical Drives pada jendela VirtualBox dan pastikan ISO Debian 12 sudah dipilih.", "pengujian": {"indikator_berhasil": ["Perintah 'apt update' selesai tanpa muncul pesan error 'Failed to fetch'.", "Perintah 'tree /home/siswa' dan 'ifconfig' dapat dijalankan di terminal."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Apa fungsi tanda pagar (#) yang ditambahkan di depan baris alamat repositori pada file '/etc/apt/sources.list'?", "Jelaskan perbedaan antara perintah 'apt update' dan 'apt install'!"], "tantangan_dasar": "Hubungkan ISO Debian 12 sebagai repositori lokal dan pasang paket 'net-tools' serta 'tree'.", "tantangan_pengayaan": "Cari paket editor alternatif bernama 'mc' (Midnight Commander) dengan 'apt search mc', pasang, lalu coba jalankan di terminal.", "rubrik_penilaian": {"pengaturan_repositori_lokal_iso": 35, "keberhasilan_apt_update_dan_install": 40, "pengujian_aplikasi_terpasang": 25}}, "laporan_praktikum": {"format_isian": ["Isi file /etc/apt/sources.list setelah diatur lokal", "Output perintah apt update", "Bukti jalannya perintah tree dan ifconfig"]}}, {"nomor": 9, "judul": "Process dan Systemd", "tujuan_pembelajaran": "Memantau proses yang berjalan dan mengendalikan layanan server (start, stop, restart, enable) menggunakan systemd.", "analogi_singkat": "Systemd ibarat sakelar utama dan timer otomatis di ruang server: kita bisa menyalakan (start), mematikan (stop), me-restart layanan yang macet (restart), serta mengatur agar layanan otomatis menyala begitu listrik/server dihidupkan (enable).", "materi_singkat": "Program layanan yang berjalan di balik layar disebut 'daemon/service' (contoh: ssh, apache2). Di Debian 12, seluruh service dikendalikan melalui perintah 'systemctl'. Jika seorang administrator mengubah file konfigurasi sebuah layanan, perubahan tersebut baru aktif setelah service di-restart atau di-reload.", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif sebagai root.", "jaringan": "Host-Only Adapter.", "paket_diperlukan": "Bawaan sistem (systemd, openssh-server)."}, "langkah_kerja": ["[KONSOL VM] Lihat daftar proses yang sedang aktif menggunakan 'ps aux' atau pemantau langsung 'top' (tekan 'q' untuk keluar dari top).", "[KONSOL VM] Cek kondisi layanan SSH menggunakan 'systemctl status ssh' (pastikan tertulis 'active (running)').", "[KONSOL VM] Latih menghentikan sementara layanan SSH dengan 'systemctl stop ssh', lalu cek kembali statusnya.", "[KONSOL VM] Nyalakan kembali layanan SSH dengan 'systemctl start ssh' dan aktifkan fitur auto-start saat booting dengan 'systemctl enable ssh'.", "[KONSOL VM] Periksa daftar seluruh service yang sedang aktif pada Debian dengan 'systemctl list-units --type=service --state=running'."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "systemctl status ssh", "penjelasan": "Mengecek apakah layanan SSH sedang berjalan (active), nomor PID-nya, dan status auto-boot (enabled)."}, {"lokasi": "KONSOL VM", "perintah": "systemctl stop ssh && systemctl status ssh", "penjelasan": "Menghentikan layanan SSH sementara lalu langsung melihat perubahan statusnya menjadi inactive (dead)."}, {"lokasi": "KONSOL VM", "perintah": "systemctl start ssh && systemctl enable ssh", "penjelasan": "Menjalankan kembali layanan SSH dan memastikan layanan otomatis hidup saat server dinyalakan ulang."}, {"lokasi": "KONSOL VM", "perintah": "ps aux | grep sshd", "penjelasan": "Mencari proses 'sshd' yang berjalan di memori beserta nomor identitas prosesnya (PID)."}], "tips_anti_error": "Jika layar output 'systemctl status' tertahan dengan tulisan '(END)' di bagian bawah dan prompt tidak kembali, cukup tekan huruf 'q' pada keyboard untuk keluar.", "pengujian": {"indikator_berhasil": ["Perintah 'systemctl is-active ssh' menghasilkan tulisan 'active'.", "Perintah 'systemctl is-enabled ssh' menghasilkan tulisan 'enabled'."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa setelah mengedit file konfigurasi layanan server kita harus menjalankan 'systemctl restart [nama_layanan]'?", "Apa bedanya status 'active' dengan status 'enabled' pada systemd?"], "tantangan_dasar": "Praktikkan stop, start, restart, dan enable pada service 'ssh' hingga status akhirnya active dan enabled.", "tantangan_pengayaan": "Jalankan proses percobaan 'sleep 500 &' di latar belakang, cari nomor PID-nya dengan 'ps aux | grep sleep', lalu matikan prosesnya dengan 'kill [nomor_PID]'.", "rubrik_penilaian": {"pengendalian_service_systemctl": 45, "pemantauan_proses_dan_pid": 30, "pemahaman_konsep_daemon": 25}}, "laporan_praktikum": {"format_isian": ["Output status service ssh (active & enabled)", "Daftar 5 service yang berjalan di Debian", "Catatan pengujian perintah ps dan kill"]}}, {"nomor": 10, "judul": "Konfigurasi Jaringan", "tujuan_pembelajaran": "Mengatur alamat IP statis pada server Debian agar satu jaringan dengan Host-Only Adapter dan menguji koneksi dua arah.", "analogi_singkat": "Agar ojek online selalu tahu alamat rumah kita tanpa tersesat, rumah harus punya nomor tetap (IP Statis). Begitu juga server Debian: harus diberi nomor IP tetap (misal 192.168.56.10) dalam satu komplek/subnet yang sama dengan PC Host (192.168.56.1).", "materi_singkat": "Pada Debian 12 CLI, pengaturan alamat IP statis disimpan di file '/etc/network/interfaces'. Agar PC Host dan VM Debian dapat saling berkomunikasi lewat jalur Host-Only VirtualBox, keduanya harus berada pada segmen jaringan yang sama, yaitu '192.168.56.0/24' (PC Host memakai 192.168.56.1, dan Server Debian memakai 192.168.56.10).", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif sebagai root; Adapter 1 terpasang ke Host-Only Adapter.", "jaringan": "Segmen Host-Only 192.168.56.0/24 (IP Host: 192.168.56.1, target IP Server: 192.168.56.10).", "paket_diperlukan": "Bawaan sistem (iproute2, ifupdown, iputils-ping)."}, "langkah_kerja": ["[KONSOL VM] Cek nama kartu jaringan virtual Anda menggunakan perintah 'ip a' (biasanya bernama 'enp0s3', bukan eth0).", "[KONSOL VM] Cadangkan file konfigurasi jaringan asli: 'cp /etc/network/interfaces /etc/network/interfaces.bak'.", "[KONSOL VM] Buka '/etc/network/interfaces' dengan nano, lalu atur 'enp0s3' menjadi IP statis '192.168.56.10/24'.", "[KONSOL VM] Simpan file (Ctrl+O, Enter, Ctrl+X), lalu terapkan IP baru dengan 'systemctl restart networking'.", "[KONSOL VM] Cek kembali dengan 'ip a' untuk memastikan alamat '192.168.56.10/24' sudah muncul di enp0s3.", "[KONSOL VM & PC HOST] Uji koneksi ping dari Debian ke Host ('ping -c 4 192.168.56.1') dan dari PC Host ke Debian ('ping 192.168.56.10').", "[PC HOST] Buka aplikasi LabClient ASJ dan klik tombol 'Deteksi IP' untuk memastikan IP 192.168.56.10 terdeteksi otomatis."], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "ip a", "penjelasan": "Melihat nama interface kartu jaringan (misal enp0s3) dan memeriksa apakah IP sudah terpasang."}, {"lokasi": "KONSOL VM", "perintah": "cp /etc/network/interfaces /etc/network/interfaces.bak", "penjelasan": "Membuat salinan cadangan sebelum mengedit pengaturan jaringan."}, {"lokasi": "KONSOL VM", "perintah": "cat <<EOF > /etc/network/interfaces\nsource /etc/network/interfaces.d/*\n\nauto lo\niface lo inet loopback\n\nallow-hotplug enp0s3\niface enp0s3 inet static\n    address 192.168.56.10/24\nEOF", "penjelasan": "Menulis konfigurasi IP statis 192.168.56.10/24 ke file interfaces (ganti enp0s3 jika nama kartu jaringan Anda berbeda)."}, {"lokasi": "KONSOL VM", "perintah": "systemctl restart networking", "penjelasan": "Memuat ulang layanan jaringan agar alamat IP baru langsung aktif."}, {"lokasi": "KONSOL VM", "perintah": "ping -c 4 192.168.56.1", "penjelasan": "Menguji sambungan jaringan dari server Debian menuju PC Host (harus 0% packet loss)."}], "tips_anti_error": "Jika setelah 'systemctl restart networking' alamat IP belum berubah atau muncul error, periksa apakah ada salah ketik pada nama interface (misal enp0s3 tertukar enp0s8) atau gunakan perintah 'ifdown enp0s3 && ifup enp0s3'.", "pengujian": {"indikator_berhasil": ["Perintah 'ip a' menampilkan 'inet 192.168.56.10/24' pada interface enp0s3.", "Ping dua arah antara PC Host (192.168.56.1) dan Debian (192.168.56.10) berhasil (Reply / 0% loss).", "Fitur 'Deteksi IP' pada aplikasi LabClient menampilkan 192.168.56.10."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa nama interface jaringan di Debian 12 umumnya 'enp0s3' dan bukan 'eth0'?", "Apa yang terjadi jika Windows Firewall di PC Host memblokir ICMP ping saat kita melakukan ping dari Debian ke 192.168.56.1?"], "tantangan_dasar": "Atur IP statis 192.168.56.10/24 pada Debian, pastikan ping dua arah berhasil, dan verifikasi di LabClient.", "tantangan_pengayaan": "Ambil Snapshot baru di VirtualBox dengan nama 'IP-Statis-OK' agar Anda punya titik aman sebelum masuk ke layanan jaringan.", "rubrik_penilaian": {"ketepatan_konfigurasi_ip_statis": 40, "keberhasilan_ping_dua_arah": 35, "deteksi_ip_pada_labclient": 25}}, "laporan_praktikum": {"format_isian": ["Isi file /etc/network/interfaces", "Output ip a dan hasil ping 4 paket ke 192.168.56.1", "Screenshot/Catatan hasil Deteksi IP di LabClient"]}}, {"nomor": 11, "judul": "SSH Server", "tujuan_pembelajaran": "Menginstalasi, memverifikasi port layanan, dan mengendalikan server Debian dari jarak jauh menggunakan SSH melalui LabClient.", "analogi_singkat": "SSH ibarat remote control terenkripsi untuk server. Dengan SSH aktif, Anda tidak perlu lagi mengetik di layar hitam VirtualBox yang kecil dan tidak bisa copy-paste; Anda cukup mengendalikan server langsung dari PC Host atau aplikasi LabClient.", "materi_singkat": "OpenSSH Server memungkinkan administrasi server jarak jauh secara aman melalui jalur terenkripsi pada port TCP 22. File konfigurasi utamanya berada di '/etc/ssh/sshd_config'. Fitur 'SSH Debian' pada aplikasi LabClient memanfaatkan layanan ini untuk membuka terminal server dari PC Host.", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif dengan IP statis 192.168.56.10/24.", "jaringan": "Host-Only Adapter terhubung (ping ke 192.168.56.10 berhasil).", "paket_diperlukan": "openssh-server (sudah terpasang di Modul 3 atau via ISO DVD-1)."}, "langkah_kerja": ["[KONSOL VM] Cek apakah 'openssh-server' sudah terpasang dan aktif menggunakan 'systemctl status ssh'. Jika belum, jalankan 'apt install -y openssh-server'.", "[KONSOL VM] Cadangkan file konfigurasi SSH: 'cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak'.", "[KONSOL VM] Pastikan port 22 sudah terbuka dan mendengarkan koneksi dengan perintah 'ss -tulnp | grep :22'.", "[PC HOST] Buka aplikasi LabClient ASJ, klik tombol 'SSH Debian' (atau buka terminal/CMD di PC Host dan ketik 'ssh siswa@192.168.56.10').", "[TERMINAL SSH] Jika muncul pertanyaan 'Are you sure you want to continue connecting (yes/no)?', ketik 'yes' lalu Enter, dan masukkan password user 'siswa'.", "[TERMINAL SSH] Pastikan prompt berubah menjadi 'siswa@debian-asj:~$'. Sekarang Anda sudah resmi mengendalikan server via SSH!"], "terminal_ssh": [{"lokasi": "KONSOL VM", "perintah": "apt install -y openssh-server", "penjelasan": "Memasang layanan OpenSSH Server (jika terlewat saat tahap instalasi Debian)."}, {"lokasi": "KONSOL VM", "perintah": "ss -tulnp | grep :22", "penjelasan": "Memastikan layanan sshd aktif mendengarkan koneksi masuk pada port TCP 22."}, {"lokasi": "PC HOST", "perintah": "ssh siswa@192.168.56.10", "penjelasan": "Membuka koneksi remote terminal dari PC Host menuju akun 'siswa' di server Debian."}, {"lokasi": "TERMINAL SSH", "perintah": "who", "penjelasan": "Mengecek siapa saja yang sedang login dan dari alamat IP mana koneksi SSH berasal."}], "tips_anti_error": "Secara default di Debian 12, login langsung sebagai 'root' lewat SSH dinonaktifkan demi keamanan. Oleh karena itu, loginlah lewat SSH memakai user 'siswa' terlebih dahulu, baru jalankan 'su -' di dalam sesi SSH jika butuh hak akses root.", "pengujian": {"indikator_berhasil": ["Perintah 'ss -tulnp | grep :22' menampilkan baris 'LISTEN ... sshd'.", "Tombol 'SSH Debian' di LabClient atau perintah 'ssh siswa@192.168.56.10' berhasil masuk ke shell Debian."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Mengapa secara default Debian melarang login langsung sebagai user 'root' melalui SSH?", "Nomor port standar berapakah yang digunakan oleh layanan SSH?"], "tantangan_dasar": "Hubungkan PC Host ke Debian menggunakan fitur SSH di LabClient, lalu jalankan perintah 'su -' dan 'ip a' dari sesi SSH tersebut.", "tantangan_pengayaan": "Buat pesan sambutan (banner) di '/etc/issue.net' bertuliskan 'SELAMAT DATANG DI SERVER LAB TKJ', aktifkan baris 'Banner /etc/issue.net' di '/etc/ssh/sshd_config', restart ssh, dan uji tampilannya saat login.", "rubrik_penilaian": {"verifikasi_layanan_dan_port_ssh": 35, "keberhasilan_remote_via_labclient": 40, "penggunaan_su_di_sesi_ssh": 25}}, "laporan_praktikum": {"format_isian": ["Output perintah ss -tulnp | grep :22", "Screenshot/Catatan keberhasilan login SSH dari LabClient", "Output perintah who saat terkoneksi via SSH"]}}, {"nomor": 12, "judul": "Remote Administration dan Troubleshooting Koneksi", "tujuan_pembelajaran": "Mengirim file jarak jauh dengan SCP, mengonfigurasi login otomatis memakai SSH Key, serta memperbaiki gangguan umum pada koneksi SSH.", "analogi_singkat": "Daripada terus-menerus mengetik password setiap kali masuk ruang server, kita membuat 'kartu akses digital' (SSH Key): kuncinya disimpan di PC Host, dan gembok pasangannya dipasang di server Debian sehingga pintu langsung terbuka otomatis.", "materi_singkat": "Selain mengendalikan terminal, protokol SSH memiliki fitur 'scp' (Secure Copy) untuk mengirim file antara PC Host dan Debian dengan aman, serta autentikasi berbasis pasangan kunci kriptografi (Public & Private Key). Di dunia nyata, teknisi juga wajib mampu membedakan penyebab error jaringan: apakah kabel/IP putus ('Connection timed out') atau layanan SSH-nya yang mati/salah konfigurasi ('Connection refused').", "persiapan_praktik": {"kondisi_vm": "VM Debian 12 aktif (192.168.56.10), layanan SSH berjalan normal. Disarankan ambil Snapshot 'Sebelum-Modul-12' terlebih dahulu.", "jaringan": "Host-Only Adapter terhubung.", "paket_diperlukan": "openssh-server (Debian) dan openssh-client (bawaan Windows 10/11 & Linux Host)."}, "langkah_kerja": ["[PC HOST] Buat file teks kecil di PC Host bernama 'tes_kirim.txt', lalu kirim ke folder home siswa di Debian dengan perintah 'scp tes_kirim.txt siswa@192.168.56.10:/home/siswa/'.", "[PC HOST] Buat pasangan kunci SSH pada PC Host dengan mengetik 'ssh-keygen -t ed25519' (tekan Enter 3 kali tanpa mengisi passphrase).", "[PC HOST] Daftarkan kunci publik Anda ke server Debian agar bisa login tanpa password (pada Linux/Git Bash pakai 'ssh-copy-id siswa@192.168.56.10', atau salin isi file id_ed25519.pub ke ~/.ssh/authorized_keys di Debian).", "[PC HOST] Uji login 'ssh siswa@192.168.56.10' dan pastikan langsung masuk ke terminal Debian tanpa diminta password.", "[KONSOL VM -> PC HOST] Latihan Troubleshooting 1: Di konsol VM matikan SSH ('systemctl stop ssh'), coba konek dari PC Host, amati pesan 'Connection refused', lalu hidupkan kembali ('systemctl start ssh').", "[KONSOL VM] Latihan Troubleshooting 2: Pelajari perintah 'sshd -t' untuk mengecek apakah ada salah ketik pada file '/etc/ssh/sshd_config' sebelum me-restart layanan SSH."], "terminal_ssh": [{"lokasi": "PC HOST", "perintah": "scp tes_kirim.txt siswa@192.168.56.10:/home/siswa/", "penjelasan": "Mengirim file 'tes_kirim.txt' dari PC Host langsung ke folder /home/siswa/ di server Debian."}, {"lokasi": "PC HOST", "perintah": "ssh-keygen -t ed25519", "penjelasan": "Membuat pasangan kunci digital (Private Key & Public Key) pada PC Host."}, {"lokasi": "TERMINAL SSH", "perintah": "mkdir -p ~/.ssh && chmod 700 ~/.ssh", "penjelasan": "Menyiapkan folder penyimpanan kunci publik di akun siswa dengan hak akses aman (700)."}, {"lokasi": "KONSOL VM", "perintah": "sshd -t", "penjelasan": "Menguji sintaks file /etc/ssh/sshd_config untuk mendeteksi salah ketik konfigurasi sebelum service di-restart."}, {"lokasi": "KONSOL VM", "perintah": "journalctl -u ssh -n 10 --no-pager", "penjelasan": "Membaca 10 baris catatan error/aktivitas terakhir layanan SSH untuk keperluan troubleshooting."}], "tips_anti_error": "Setiap kali selesai mengedit '/etc/ssh/sshd_config', biasakan selalu menjalankan perintah 'sshd -t' terlebih dahulu. Jika tidak muncul pesan apa-apa, berarti konfigurasi aman untuk di-restart. Jangan tinggalkan sesi SSH terakhir sebelum memastikan sesi SSH baru bisa login!", "pengujian": {"indikator_berhasil": ["File 'tes_kirim.txt' dari PC Host berhasil muncul di '/home/siswa/' pada server Debian.", "Login SSH dari PC Host berhasil masuk tanpa mengetik password.", "Siswa dapat mendiagnosis penyebab error 'Connection refused' dan mengembalikan layanan SSH ke kondisi normal."]}, "tugas_dan_evaluasi": {"pertanyaan_teori": ["Apa perbedaan arti pesan error 'Connection timed out' dengan 'Connection refused' saat gagal menyambung ke SSH?", "Apa fungsi menjalankan perintah 'sshd -t' sebelum me-restart layanan SSH?"], "tantangan_dasar": "Kirim 1 file dari PC Host ke Debian memakai 'scp', atur login tanpa password memakai SSH Key, dan buktikan keduanya berfungsi.", "tantangan_pengayaan": "Lakukan uji coba salah ketik 1 huruf pada '/etc/ssh/sshd_config', jalankan 'sshd -t' untuk melihat lokasi baris yang error, lalu perbaiki kembali.", "rubrik_penilaian": {"transfer_file_dengan_scp": 25, "konfigurasi_ssh_key_tanpa_sandi": 35, "diagnosis_dan_perbaikan_error_ssh": 40}}, "laporan_praktikum": {"format_isian": ["Bukti pengiriman file memakai SCP", "Bukti login SSH tanpa password", "Tabel Diagnosis & Cara Perbaikan Gangguan SSH (Connection refused vs Timed out)"]}}]};
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatStepBadge(stepText) {
+      let escaped = escapeHtml(stepText);
+      escaped = escaped.replace(/^\[PC HOST\]/, '<span class="loc-tag loc-host">PC HOST</span>');
+      escaped = escaped.replace(/^\[KONSOL VM\]/, '<span class="loc-tag loc-vm">KONSOL VM</span>');
+      escaped = escaped.replace(/^\[TERMINAL SSH\]/, '<span class="loc-tag loc-ssh">TERMINAL SSH</span>');
+      escaped = escaped.replace(/^\[KONSOL VM &amp; PC HOST\]/, '<span class="loc-tag loc-vm">KONSOL VM</span> <span class="loc-tag loc-host">PC HOST</span>');
+      escaped = escaped.replace(/^\[KONSOL VM -&gt; PC HOST\]/, '<span class="loc-tag loc-vm">KONSOL VM</span> &rarr; <span class="loc-tag loc-host">PC HOST</span>');
+      return escaped;
+    }
+
+    function getLocBadge(loc) {
+      const up = (loc || '').toUpperCase();
+      if (up.includes('HOST')) return '<span class="loc-tag loc-host">Ketik di: ' + escapeHtml(loc) + '</span>';
+      if (up.includes('SSH')) return '<span class="loc-tag loc-ssh">Ketik di: ' + escapeHtml(loc) + '</span>';
+      return '<span class="loc-tag loc-vm">Ketik di: ' + escapeHtml(loc) + '</span>';
+    }
+
+    function copyCommand(btn, encodedCmd) {
+      const text = decodeURIComponent(encodedCmd);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showCopied(btn));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied(btn);
+      }
+    }
+
+    function showCopied(btn) {
+      const orig = btn.textContent;
+      btn.textContent = 'Tersalin!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+
+    function formatRubrikKey(key) {
+      return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    function renderModules(filter = '') {
+      const container = document.getElementById('moduleList');
+      container.innerHTML = '';
+      const q = filter.trim().toLowerCase();
+
+      const filtered = DATA_ASJ.modul.filter(m => {
+        if (!q) return true;
+        const blob = JSON.stringify(m).toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="module-card" style="padding:20px;text-align:center;color:#64748b;">Tidak ada modul atau perintah yang cocok dengan pencarian Anda.</div>';
+        return;
+      }
+
+      filtered.forEach((m, idx) => {
+        const card = document.createElement('div');
+        card.className = 'module-card' + (idx === 0 && !q ? ' open' : (q ? ' open' : ''));
+
+        const cmdsHtml = m.terminal_ssh.map(c => `
+          <div class="cmd-block">
+            <div class="cmd-meta">${getLocBadge(c.lokasi)}</div>
+            <div class="cmd-top">
+              <pre class="cmd-code">${escapeHtml(c.perintah)}</pre>
+              <button class="copy-btn" onclick="copyCommand(this, '${encodeURIComponent(c.perintah)}')">Salin</button>
+            </div>
+            <div class="cmd-desc">${escapeHtml(c.penjelasan)}</div>
+          </div>
+        `).join('');
+
+        const rubrikRows = Object.entries(m.tugas_dan_evaluasi.rubrik_penilaian).map(([k, v]) => `
+          <tr>
+            <td>${escapeHtml(formatRubrikKey(k))}</td>
+            <td class="score">${v}%</td>
+          </tr>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="module-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="module-title-wrap">
+              <div class="mod-num">${String(m.nomor).padStart(2, '0')}</div>
+              <div>
+                <div class="mod-title">Modul ${m.nomor}: ${escapeHtml(m.judul)}</div>
+                <div class="mod-sub">${escapeHtml(m.tujuan_pembelajaran)}</div>
+              </div>
+            </div>
+            <div class="chevron">▼</div>
+          </div>
+          <div class="module-body">
+            <div class="section">
+              <div class="section-title">1. Pemahaman Konsep &amp; Analogi</div>
+              <div class="analogy-box">
+                <strong>Analogi Sederhana:</strong> ${escapeHtml(m.analogi_singkat)}
+              </div>
+              <div class="info-box">
+                <p style="margin-bottom:6px;"><strong>Target Kompetensi:</strong> ${escapeHtml(m.tujuan_pembelajaran)}</p>
+                <p>${escapeHtml(m.materi_singkat)}</p>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">2. Persiapan Praktik</div>
+              <div class="prep-grid">
+                <div class="prep-item"><strong>Kondisi VM</strong>${escapeHtml(m.persiapan_praktik.kondisi_vm)}</div>
+                <div class="prep-item"><strong>Jaringan</strong>${escapeHtml(m.persiapan_praktik.jaringan)}</div>
+                <div class="prep-item"><strong>Paket / Media</strong>${escapeHtml(m.persiapan_praktik.paket_diperlukan)}</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">3. Langkah Kerja Praktikum</div>
+              <ol class="steps">
+                ${m.langkah_kerja.map(s => `<li>${formatStepBadge(s)}</li>`).join('')}
+              </ol>
+            </div>
+
+            <div class="section">
+              <div class="section-title">4. Perintah Terminal &amp; SSH</div>
+              ${cmdsHtml}
+              <div class="tips-box">
+                <strong>Tips Anti-Error:</strong> ${escapeHtml(m.tips_anti_error)}
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">5. Indikator Pengujian Berhasil</div>
+              <div class="success-box">
+                <ul class="bullets">
+                  ${m.pengujian.indikator_berhasil.map(i => `<li>${escapeHtml(i)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">6. Tugas, Evaluasi &amp; Rubrik Penilaian</div>
+              <p style="font-size:0.88rem;font-weight:600;margin-bottom:4px;">Pertanyaan Pemahaman:</p>
+              <ul class="bullets">
+                ${m.tugas_dan_evaluasi.pertanyaan_teori.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+              </ul>
+              <div class="challenge-grid">
+                <div class="challenge-basic">
+                  <strong>Target Praktik Wajib:</strong><br/>${escapeHtml(m.tugas_dan_evaluasi.tantangan_dasar)}
+                </div>
+                <div class="challenge-adv">
+                  <strong>Tantangan Pengayaan (Cepat Selesai):</strong><br/>${escapeHtml(m.tugas_dan_evaluasi.tantangan_pengayaan)}
+                </div>
+              </div>
+              <table class="rubric-table">
+                <thead>
+                  <tr>
+                    <th>Aspek Penilaian</th>
+                    <th style="text-align:center;">Bobot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rubrikRows}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="section">
+              <div class="section-title">7. Poin Laporan Praktikum Siswa</div>
+              <ul class="bullets">
+                ${m.laporan_praktikum.format_isian.map(l => `<li>${escapeHtml(l)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleAll(openState) {
+      document.querySelectorAll('.module-card').forEach(c => {
+        if (openState) c.classList.add('open');
+        else c.classList.remove('open');
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderModules(e.target.value);
+    });
+
+    renderModules();
+  </script>
+</body>
+</html>
